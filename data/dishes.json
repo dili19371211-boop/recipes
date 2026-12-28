@@ -21,14 +21,12 @@
     },
     {
       "id": "d2",
-      "name": "香菇金针菇莴笋炒猪肉",
+      "name": "莴笋炒猪肉",
       "category": "荤菜",
-      "price": 0,
-      "image": "",
+      "price": 11,
+      "image": "https://www.bing.com/images/search?view=detailV2&ccid=oqhu4V%2Bz&id=5EE526B766D6E8B434C4E39A8E0E1CDD6442D414&thid=OIP.oqhu4V-zbVrpj6by2ARuUQHaEH&mediaurl=https%3A%2F%2Fth.bing.com%2Fth%2Fid%2FR.a2a86ee15fb36d5ae98fa6f2d8046e51%3Frik%3DFNRCZN0cDo6a4w%26riu%3Dhttp%253a%252f%252f5b0988e595225.cdn.sohucs.com%252fimages%252f20180405%252f20df2c8c45de44c98d6a92f717df2990.jpeg%26ehk%3DXPyhLCnKkwo2NYAh%252bTAxXkC61gWoApGlPmK%252bJlNPt0Q%253d%26risl%3D%26pid%3DImgRaw%26r%3D0&exph=500&expw=900&q=%E8%8E%B4%E7%AC%8B%E7%82%92%E7%8C%AA%E8%82%89%E5%9B%BE%E7%89%87&FORM=IRPRST&ck=DF854C439AD1C2E865C9F5B5DD5F9D5C&selectedIndex=2&itb=0&cw=1721&ch=860&ajaxhist=0&ajaxserp=0",
       "ingredients": [
         "猪肉",
-        "香菇",
-        "金针菇",
         "莴笋"
       ],
       "steps": [
