@@ -1,10 +1,9 @@
-// 复制为 config.js，填入你自己的信息
 const CONFIG = {
-  owner: 'dili19371211-boop',   // 你的 GitHub 用户名
-  repo: 'recipes',                  // 仓库名
-  branch: 'main',                   // 分支
-  token: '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',                        // 你的 Fine-grained Token（只需 Contents 读写权限）
+  owner: 'dili19371211-boop',
+  repo: 'recipes',
+  branch: 'main',
+  proxyBase: 'https://young-sound-0c7frecipe-proxy.dili19371211.workers.dev',
   dishesPath: 'data/dishes.json',
   ordersPath: 'data/orders.json',
-  adminPin: '4578'                  // 管理入口密码，自己改
+  adminPin: '4578'
 };
