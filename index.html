@@ -208,26 +208,38 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','汤':'🍲','主食':'🍚','凉菜':'🥗'};return map[d.category]||'🍽️'}
 
 async function ghGet(path){
-  const url=`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`;
-  const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(res.status===404)return{data:null,sha:null};
-  if(!res.ok)throw new Error(`读取失败 (${res.status})`);
-  const json=await res.json();
-  return{data:JSON.parse(b64Decode(json.content)),sha:json.sha};
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),6000);
+  try{
+    const url=`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`;
+    const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'},cache:'no-store',signal:controller.signal});
+    if(res.status===404)return{data:null,sha:null};
+    const text=await res.text();
+    let json;
+    try{json=JSON.parse(text)}catch{throw new Error(`读取失败 (${res.status})`)}
+    if(!res.ok)throw new Error(json.message||`读取失败 (${res.status})`);
+    return{data:JSON.parse(b64Decode(json.content)),sha:json.sha};
+  }finally{clearTimeout(timer)}
 }
 async function ghPut(path,data,sha,message){
-  const body={message:message||`更新 ${path}`,content:b64Encode(JSON.stringify(data,null,2)),branch:CONFIG.branch};
-  if(sha)body.sha=sha;
-  const res=await fetch(`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`,{
-    method:'PUT',
-    headers:{'Content-Type':'application/json',Accept:'application/vnd.github+json'},
-    body:JSON.stringify(body)
-  });
-  const json=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(json.message||`保存失败 (${res.status})`);
-  return json;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+    const body={message:message||`更新 ${path}`,content:b64Encode(JSON.stringify(data,null,2)),branch:CONFIG.branch};
+    if(sha)body.sha=sha;
+    const res=await fetch(`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json',Accept:'application/vnd.github+json'},
+      body:JSON.stringify(body),
+      signal:controller.signal
+    });
+    const text=await res.text();
+    let json={};
+    try{json=JSON.parse(text)}catch{}
+    if(!res.ok)throw new Error(json.message||`保存失败 (${res.status})`);
+    return json;
+  }finally{clearTimeout(timer)}
 }
-
 const state={dishes:[],orders:[],cart:JSON.parse(localStorage.getItem('cart')||'{}'),dishesSha:null,ordersSha:null,isAdmin:false,editingDishId:null,currentView:'menu',cartDrawerOpen:false};
 
 function defaultDishes(){
@@ -243,10 +255,12 @@ async function init(){
     document.body.innerHTML='<div style="padding:40px;text-align:center"><h2>请先配置 config.js</h2><p>填入你的 GitHub 用户名、仓库名和 Token</p></div>';
     return;
   }
-  await loadDishes();
+  bindEvents();
+  state.dishes=defaultDishes();
   renderMenu();
   updateCartBar();
-  bindEvents();
+  await loadDishes();
+  renderMenu();
 }
 
 async function loadDishes(){
