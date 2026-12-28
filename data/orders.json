@@ -1,1 +1,20 @@
-{ "orders": [] }
+{
+  "orders": [
+    {
+      "id": "my6wjm8r37vqq",
+      "customer": "未填写",
+      "note": "",
+      "items": [
+        {
+          "id": "d2",
+          "name": "香菇金针菇莴笋炒猪肉",
+          "price": 0,
+          "qty": 1
+        }
+      ],
+      "total": 0,
+      "createdAt": "2026-12-28T06:34:29.595Z",
+      "status": "pending"
+    }
+  ]
+}
