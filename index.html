@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>家庭菜谱点单</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#e85d2a;--primary-dark:#c94a1c;--bg:#faf7f2;--card:#fff;--text:#2c2c2c;--muted:#8a8a8a;--border:#eee;--success:#2e9e5b;--danger:#d64545}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit;font-size:14px}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.center{text-align:center;padding:24px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0;font-weight:700}
+nav{display:flex;gap:4px}
+nav button{border:none;background:transparent;padding:6px 12px;border-radius:999px;font-size:14px;color:var(--muted);transition:all .15s}
+nav button.active{background:var(--primary);color:#fff;font-weight:600}
+main{padding:16px;max-width:1000px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+.dish-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;transition:transform .1s}
+.dish-card:active{transform:scale(.99)}
+.dish-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#fde3d4,#fbd0b8);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.dish-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dish-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+.dish-name{font-size:15px;font-weight:600;line-height:1.3}
+.dish-ingredients{font-size:12px;color:var(--muted);flex:1}
+.dish-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.dish-price{color:var(--primary);font-weight:700;font-size:14px}
+.add-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;transition:background .15s}
+.add-btn:active{background:var(--primary-dark)}
+#cart-bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:976px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;z-index:60;animation:slideUp .2s ease}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+#cart-bar .info{display:flex;flex-direction:column}
+#cart-count{font-size:12px;color:var(--muted)}
+#cart-total{font-size:17px;font-weight:700;color:var(--primary)}
+#open-cart-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600}
+#cart-drawer,#dish-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#cart-drawer .panel,#dish-modal .panel{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow-y:auto;animation:slideUp .2s ease}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawer-header h2{margin:0;font-size:17px}
+.list{display:flex;flex-direction:column;gap:8px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-item-name{font-size:14px;font-weight:500}
+.cart-item-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.qty-control{display:flex;align-items:center;gap:10px}
+.qty-control button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center}
+.qty-control span{min-width:20px;text-align:center;font-weight:600}
+.order-form{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.order-form input,.order-form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none;transition:border .15s}
+.order-form input:focus,.order-form textarea:focus{border-color:var(--primary)}
+.btn-primary{border:none;background:var(--primary);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;transition:background .15s}
+.btn-primary:active{background:var(--primary-dark)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-block{width:100%;padding:12px;font-size:15px}
+.btn-ghost{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px}
+.btn-ghost.danger{color:var(--danger)}
+.btn-ghost:active{background:#f5f5f5}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{margin:0 0 8px;font-size:17px}
+.card input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0}
+.card .btn-primary{width:100%}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.admin-tabs{display:flex;gap:8px;margin-bottom:16px}
+.admin-tabs button{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px 16px;font-size:14px}
+.admin-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.toolbar{display:flex;gap:8px;margin-bottom:12px}
+.admin-dish{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.admin-dish-name{font-size:14px;font-weight:600}
+.admin-dish-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.admin-dish-actions{display:flex;gap:6px}
+.order-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-left:3px solid var(--primary)}
+.order-card.done{border-left-color:var(--success);opacity:.75}
+.order-head{display:flex;align-items:center;justify-content:space-between}
+.order-time{font-size:12px;color:var(--muted)}
+.order-note{font-size:13px;color:var(--muted);margin:6px 0}
+.order-items{margin:8px 0;padding-left:18px;font-size:14px}
+.order-items li{margin:2px 0}
+.order-total{font-size:14px;font-weight:600;color:var(--primary);margin-top:4px}
+.order-actions{margin-top:10px;display:flex;justify-content:flex-end}
+#dish-modal .panel{max-width:520px}
+#dish-modal h2{margin:0 0 12px;font-size:17px}
+.form{display:flex;flex-direction:column;gap:10px}
+.form label{font-size:13px;color:var(--muted);margin-top:4px}
+.form input,.form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 12px;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--primary)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:999;max-width:80vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.success{background:var(--success)}
+#toast.error{background:var(--danger)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ 家庭菜谱</h1>
+  <nav>
+    <button id="tab-menu" class="active" data-view="menu">点菜</button>
+    <button id="tab-admin" data-view="admin">管理</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-menu">
+    <div id="menu-grid" class="grid"></div>
+    <div id="menu-empty" class="empty center muted hidden">还没有菜谱，去「管理」里加一道吧</div>
+  </section>
+
+  <section id="view-admin" class="hidden">
+    <div id="admin-login" class="card">
+      <h2>管理入口</h2>
+      <p class="muted">请输入管理密码</p>
+      <input id="admin-pin" type="password" placeholder="管理密码">
+      <button id="admin-login-btn" class="btn-primary">进入</button>
+      <p class="hint">密码在 config.js 的 adminPin 中设置</p>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div class="admin-tabs">
+        <button class="active" data-tab="dishes">菜谱管理</button>
+        <button data-tab="orders">订单管理</button>
+      </div>
+
+      <div id="admin-dishes">
+        <div class="toolbar">
+          <button id="add-dish-btn" class="btn-primary">+ 新增菜谱</button>
+          <button id="refresh-btn" class="btn-ghost">刷新</button>
+        </div>
+        <div id="dish-list" class="list"></div>
+      </div>
+
+      <div id="admin-orders" class="hidden">
+        <div class="toolbar">
+          <button id="refresh-orders-btn" class="btn-ghost">刷新订单</button>
+        </div>
+        <div id="order-list" class="list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="cart-bar" class="hidden">
+  <div class="info">
+    <div id="cart-count">已选 0 道</div>
+    <div id="cart-total"></div>
+  </div>
+  <button id="open-cart-btn" class="btn-primary">查看购物车</button>
+</div>
+
+<div id="cart-drawer" class="hidden">
+  <div class="panel">
+    <div class="drawer-header">
+      <h2>我的点单</h2>
+      <button id="close-cart-btn" class="btn-ghost">关闭</button>
+    </div>
+    <div id="cart-items" class="list"></div>
+    <div class="order-form">
+      <input id="customer-name" placeholder="你的称呼 / 桌号（选填）">
+      <textarea id="order-note" placeholder="备注：少辣、不要香菜……（选填）" rows="2"></textarea>
+      <button id="submit-order-btn" class="btn-primary btn-block">提交点单</button>
+    </div>
+  </div>
+</div>
+
+<div id="dish-modal" class="hidden">
+  <div class="panel">
+    <h2 id="dish-modal-title">新增菜谱</h2>
+    <div class="form">
+      <label>菜名 *</label>
+      <input id="dish-name" placeholder="例如：蒜蓉油麦菜">
+      <label>分类</label>
+      <input id="dish-category" placeholder="荤菜 / 素菜 / 汤 / 主食">
+      <label>价格（可留空）</label>
+      <input id="dish-price" type="number" placeholder="0">
+      <label>图片链接（可留空）</label>
+      <input id="dish-image" placeholder="https://...">
+      <label>食材（用逗号分隔）</label>
+      <input id="dish-ingredients" placeholder="油麦菜, 大蒜">
+      <label>做法（每行一步）</label>
+      <textarea id="dish-steps" rows="4" placeholder="油麦菜洗净切段&#10;蒜切末"></textarea>
+      <div class="modal-actions">
+        <button id="dish-cancel-btn" class="btn-ghost">取消</button>
+        <button id="dish-save-btn" class="btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg,type='info'){const el=$('#toast');el.textContent=msg;el.className='show '+type;clearTimeout(el._t);el._t=setTimeout(()=>el.className='',2600)}
+function b64Encode(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+function b64Decode(b64){const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','汤':'🍲','主食':'🍚','凉菜':'🥗'};return map[d.category]||'🍽️'}
+
+async function ghGet(path){
+  const hasToken=CONFIG.token&&CONFIG.token.trim();
+  const url=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`;
+  const headers={Accept:'application/vnd.github+json'};
+  if(hasToken)headers.Authorization=`Bearer ${CONFIG.token.trim()}`;
+  const res=await fetch(url,{headers,cache:'no-store'});
+  if(res.status===404)return{data:null,sha:null};
+  if(!res.ok)throw new Error(`读取失败 (${res.status})`);
+  const json=await res.json();
+  return{data:JSON.parse(b64Decode(json.content)),sha:json.sha};
+}
+async function ghPut(path,data,sha,message){
+  const hasToken=CONFIG.token&&CONFIG.token.trim();
+  if(!hasToken)throw new Error('未配置 GitHub Token');
+  const body={message:message||`更新 ${path}`,content:b64Encode(JSON.stringify(data,null,2)),branch:CONFIG.branch};
+  if(sha)body.sha=sha;
+  const res=await fetch(`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`,{
+    method:'PUT',
+    headers:{Authorization:`Bearer ${CONFIG.token.trim()}`,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
+    body:JSON.stringify(body)
+  });
+  const json=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(json.message||`保存失败 (${res.status})`);
+  return json;
+}
+
+const state={dishes:[],orders:[],cart:JSON.parse(localStorage.getItem('cart')||'{}'),dishesSha:null,ordersSha:null,isAdmin:false,editingDishId:null,currentView:'menu',cartDrawerOpen:false};
+
+function defaultDishes(){
+  return[
+    {id:uid(),name:'西兰花胡萝卜炒牛肉',category:'荤菜',price:0,image:'',ingredients:['牛肉','西兰花','胡萝卜'],steps:['牛肉切片腌制10分钟','西兰花焯水','先炒牛肉盛出','炒胡萝卜西兰花后回锅'],available:true},
+    {id:uid(),name:'香菇金针菇莴笋炒猪肉',category:'荤菜',price:0,image:'',ingredients:['猪肉','香菇','金针菇','莴笋'],steps:['猪肉切片腌制','香菇金针菇莴笋切片','先炒肉盛出','炒配菜后回锅'],available:true},
+    {id:uid(),name:'蒜蓉油麦菜',category:'素菜',price:0,image:'',ingredients:['油麦菜','大蒜'],steps:['油麦菜洗净切段','蒜切末分两份','热油炒香一半蒜末','大火快炒油麦菜','加盐出锅前撒另一半蒜末'],available:true}
+  ];
+}
+
+async function init(){
+  if(!CONFIG.owner||CONFIG.owner==='YOUR_GITHUB_USERNAME'){
+    document.body.innerHTML='<div style="padding:40px;text-align:center"><h2>请先配置 config.js</h2><p>填入你的 GitHub 用户名、仓库名和 Token</p></div>';
+    return;
+  }
+  await loadDishes();
+  renderMenu();
+  updateCartBar();
+  bindEvents();
+}
+
+async function loadDishes(){
+  try{
+    const{data,sha}=await ghGet(CONFIG.dishesPath);
+    state.dishesSha=sha;
+    state.dishes=(data&&Array.isArray(data.dishes))?data.dishes:defaultDishes();
+  }catch(e){
+    console.error(e);
+    state.dishes=defaultDishes();
+    toast('读取菜谱失败，使用默认数据','error');
+  }
+}
+
+async function saveDishes(message){
+  await ghPut(CONFIG.dishesPath,{dishes:state.dishes},state.dishesSha,message||'更新菜谱');
+  const fresh=await ghGet(CONFIG.dishesPath);
+  state.dishesSha=fresh.sha;
+}
+
+function renderMenu(){
+  const grid=$('#menu-grid'),empty=$('#menu-empty');
+  if(!state.dishes.length){grid.innerHTML='';empty.classList.remove('hidden');return}
+  empty.classList.add('hidden');
+  grid.innerHTML=state.dishes.filter(d=>d.available!==false).map(d=>{
+    const img=d.image?`<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.name)}" loading="lazy">`:`<span>${dishEmoji(d)}</span>`;
+    const qty=state.cart[d.id]||0;
+    const price=d.price>0?`¥${d.price}`:'';
+    return `<div class="dish-card" data-id="${d.id}">
+      <div class="dish-img">${img}</div>
+      <div class="dish-body">
+        <div class="dish-name">${escapeHtml(d.name)}</div>
+        <div class="dish-ingredients">${escapeHtml((d.ingredients||[]).join(' · '))}</div>
+        <div class="dish-footer">
+          <span class="dish-price">${price}</span>
+          <button class="add-btn" data-add="${d.id}">${qty>0?'已加 '+qty:'加入'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function saveCart(){localStorage.setItem('cart',JSON.stringify(state.cart))}
+function cartItems(){return Object.entries(state.cart).map(([id,qty])=>{const dish=state.dishes.find(d=>d.id===id);return dish?{dish,qty}:null}).filter(Boolean)}
+function cartTotal(){return cartItems().reduce((s,it)=>s+(it.dish.price||0)*it.qty,0)}
+function cartCount(){return Object.values(state.cart).reduce((a,b)=>a+b,0)}
+function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;saveCart();renderMenu();updateCartBar();if(state.cartDrawerOpen)renderCartDrawer()}
+function removeFromCart(id){if(!state.cart[id])return;state.cart[id]--;if(state.cart[id]<=0)delete state.cart[id];saveCart();renderMenu();updateCartBar();if(state.cartDrawerOpen)renderCartDrawer()}
+function updateCartBar(){
+  const bar=$('#cart-bar'),n=cartCount();
+  if(n<=0){bar.classList.add('hidden');return}
+  bar.classList.remove('hidden');
+  $('#cart-count').textContent=`已选 ${n} 道`;
+  const total=cartTotal();
+  $('#cart-total').textContent=total>0?`¥${total}`:'';
+}
+function openCart(){state.cartDrawerOpen=true;$('#cart-drawer').classList.remove('hidden');renderCartDrawer()}
+function closeCart(){state.cartDrawerOpen=false;$('#cart-drawer').classList.add('hidden')}
+function renderCartDrawer(){
+  const list=$('#cart-items'),items=cartItems();
+  if(!items.length){list.innerHTML='<p class="muted center">还没有选菜</p>';return}
+  list.innerHTML=items.map(({dish,qty})=>`<div class="cart-item">
+    <div><div class="cart-item-name">${escapeHtml(dish.name)}</div>
+    <div class="cart-item-meta">${dish.price>0?'¥'+dish.price+' × '+qty:'× '+qty}</div></div>
+    <div class="qty-control">
+      <button data-dec="${dish.id}">−</button><span>${qty}</span><button data-inc="${dish.id}">+</button>
+    </div>
+  </div>`).join('');
+}
+
+async function submitOrder(){
+  const items=cartItems();
+  if(!items.length){toast('请先选菜','error');return}
+  const btn=$('#submit-order-btn');
+  btn.disabled=true;btn.textContent='提交中…';
+  try{
+    let orders=[],sha=null;
+    try{const fresh=await ghGet(CONFIG.ordersPath);if(fresh.data&&Array.isArray(fresh.data.orders)){orders=fresh.data.orders;sha=fresh.sha}}catch(e){}
+    const order={
+      id:uid(),
+      customer:$('#customer-name').value.trim()||'未填写',
+      note:$('#order-note').value.trim(),
+      items:items.map(({dish,qty})=>({id:dish.id,name:dish.name,price:dish.price||0,qty})),
+      total:cartTotal(),
+      createdAt:new Date().toISOString(),
+      status:'pending'
+    };
+    orders.push(order);
+    await ghPut(CONFIG.ordersPath,{orders},sha,`新订单：${order.customer}`);
+    toast('下单成功！','success');
+    state.cart={};saveCart();updateCartBar();renderMenu();closeCart();
+    $('#customer-name').value='';$('#order-note').value='';
+  }catch(e){console.error(e);toast('下单失败：'+e.message,'error')}
+  finally{btn.disabled=false;btn.textContent='提交点单'}
+}
+
+function switchView(view){
+  state.currentView=view;
+  $$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  $('#view-menu').classList.toggle('hidden',view!=='menu');
+  $('#view-admin').classList.toggle('hidden',view!=='admin');
+  if(view==='menu')updateCartBar();
+  else state.isAdmin?showAdminPanel():showAdminLogin();
+}
+function tryAdminLogin(){
+  if($('#admin-pin').value===(CONFIG.adminPin||'')){state.isAdmin=true;showAdminPanel();toast('已进入管理')}
+  else toast('密码不对','error');
+}
+function showAdminLogin(){$('#admin-login').classList.remove('hidden');$('#admin-panel').classList.add('hidden')}
+function showAdminPanel(){$('#admin-login').classList.add('hidden');$('#admin-panel').classList.remove('hidden');renderAdminDishes()}
+function switchAdminTab(tab){
+  $$('.admin-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('#admin-dishes').classList.toggle('hidden',tab!=='dishes');
+  $('#admin-orders').classList.toggle('hidden',tab!=='orders');
+  if(tab==='orders')loadAndRenderOrders();
+}
+
+function renderAdminDishes(){
+  const list=$('#dish-list');
+  if(!state.dishes.length){list.innerHTML='<p class="muted center">还没有菜谱</p>';return}
+  list.innerHTML=state.dishes.map(d=>`<div class="admin-dish">
+    <div><div class="admin-dish-name">${escapeHtml(d.name)}</div>
+    <div class="admin-dish-meta">${escapeHtml(d.category||'未分类')} · ${escapeHtml((d.ingredients||[]).join(', '))}</div></div>
+    <div class="admin-dish-actions">
+      <button class="btn-ghost" data-edit="${d.id}">编辑</button>
+      <button class="btn-ghost danger" data-del="${d.id}">删除</button>
+    </div>
+  </div>`).join('');
+}
+function openDishModal(id){
+  state.editingDishId=id||null;
+  const dish=id?state.dishes.find(d=>d.id===id):null;
+  $('#dish-modal-title').textContent=dish?'编辑菜谱':'新增菜谱';
+  $('#dish-name').value=dish?.name||'';
+  $('#dish-category').value=dish?.category||'';
+  $('#dish-price').value=dish?.price||'';
+  $('#dish-image').value=dish?.image||'';
+  $('#dish-ingredients').value=(dish?.ingredients||[]).join(', ');
+  $('#dish-steps').value=(dish?.steps||[]).join('\n');
+  $('#dish-modal').classList.remove('hidden');
+}
+function closeDishModal(){$('#dish-modal').classList.add('hidden');state.editingDishId=null}
+async function saveDish(){
+  const name=$('#dish-name').value.trim();
+  if(!name){toast('菜名必填','error');return}
+  const btn=$('#dish-save-btn');btn.disabled=true;btn.textContent='保存中…';
+  try{
+    const dishData={
+      id:state.editingDishId||uid(),name,
+      category:$('#dish-category').value.trim(),
+      price:parseFloat($('#dish-price').value)||0,
+      image:$('#dish-image').value.trim(),
+      ingredients:$('#dish-ingredients').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+      steps:$('#dish-steps').value.split('\n').map(s=>s.trim()).filter(Boolean),
+      available:true
+    };
+    if(state.editingDishId){const idx=state.dishes.findIndex(d=>d.id===state.editingDishId);if(idx>=0)state.dishes[idx]=dishData}
+    else state.dishes.push(dishData);
+    await saveDishes(state.editingDishId?'编辑菜谱':'新增菜谱');
+    closeDishModal();renderAdminDishes();renderMenu();toast('已保存','success');
+  }catch(e){console.error(e);toast('保存失败：'+e.message,'error')}
+  finally{btn.disabled=false;btn.textContent='保存'}
+}
+async function deleteDish(id){
+  if(!confirm('确定删除这道菜吗？'))return;
+  state.dishes=state.dishes.filter(d=>d.id!==id);
+  try{await saveDishes('删除菜谱');renderAdminDishes();renderMenu();toast('已删除','success')}
+  catch(e){toast('删除失败：'+e.message,'error')}
+}
+
+async function loadAndRenderOrders(){
+  const list=$('#order-list');list.innerHTML='<p class="muted center">加载中…</p>';
+  try{const{data,sha}=await ghGet(CONFIG.ordersPath);state.ordersSha=sha;state.orders=data?.orders||[];renderOrders()}
+  catch(e){list.innerHTML=`<p class="muted center">读取失败：${escapeHtml(e.message)}</p>`}
+}
+function renderOrders(){
+  const list=$('#order-list');
+  if(!state.orders.length){list.innerHTML='<p class="muted center">还没有订单</p>';return}
+  const sorted=[...state.orders].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  list.innerHTML=sorted.map(o=>`<div class="order-card ${o.status==='done'?'done':''}">
+    <div class="order-head"><strong>${escapeHtml(o.customer)}</strong>
+    <span class="order-time">${new Date(o.createdAt).toLocaleString('zh-CN')}</span></div>
+    ${o.note?`<div class="order-note">备注：${escapeHtml(o.note)}</div>`:''}
+    <ul class="order-items">${o.items.map(it=>`<li>${escapeHtml(it.name)} × ${it.qty}${it.price>0?' （¥'+it.price*it.qty+'）':''}</li>`).join('')}</ul>
+    ${o.total>0?`<div class="order-total">合计 ¥${o.total}</div>`:''}
+    <div class="order-actions">${o.status==='pending'?`<button class="btn-ghost" data-done="${o.id}">标记已完成</button>`:'<span class="muted">已完成</span>'}</div>
+  </div>`).join('');
+}
+async function markOrderDone(id){
+  const order=state.orders.find(o=>o.id===id);if(!order)return;
+  order.status='done';
+  try{
+    await ghPut(CONFIG.ordersPath,{orders:state.orders},state.ordersSha,`订单完成：${order.customer}`);
+    const fresh=await ghGet(CONFIG.ordersPath);state.ordersSha=fresh.sha;
+    renderOrders();toast('已标记完成','success');
+  }catch(e){toast('操作失败：'+e.message,'error')}
+}
+
+function bindEvents(){
+  $$('nav button').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+  $('#menu-grid').addEventListener('click',e=>{const id=e.target.closest('[data-add]')?.dataset.add;if(id)addToCart(id)});
+  $('#open-cart-btn').addEventListener('click',openCart);
+  $('#close-cart-btn').addEventListener('click',closeCart);
+  $('#cart-drawer').addEventListener('click',e=>{if(e.target.id==='cart-drawer')closeCart()});
+  $('#cart-items').addEventListener('click',e=>{
+    const dec=e.target.closest('[data-dec]')?.dataset.dec;
+    const inc=e.target.closest('[data-inc]')?.dataset.inc;
+    if(dec)removeFromCart(dec);if(inc)addToCart(inc);
+  });
+  $('#submit-order-btn').addEventListener('click',submitOrder);
+  $('#admin-login-btn').addEventListener('click',tryAdminLogin);
+  $$('.admin-tabs button').forEach(btn=>btn.addEventListener('click',()=>switchAdminTab(btn.dataset.tab)));
+  $('#add-dish-btn').addEventListener('click',()=>openDishModal());
+  $('#refresh-btn').addEventListener('click',async()=>{await loadDishes();renderAdminDishes();toast('已刷新')});
+  $('#dish-list').addEventListener('click',e=>{
+    const editId=e.target.closest('[data-edit]')?.dataset.edit;
+    const delId=e.target.closest('[data-del]')?.dataset.del;
+    if(editId)openDishModal(editId);if(delId)deleteDish(delId);
+  });
+  $('#dish-cancel-btn').addEventListener('click',closeDishModal);
+  $('#dish-save-btn').addEventListener('click',saveDish);
+  $('#refresh-orders-btn').addEventListener('click',loadAndRenderOrders);
+  $('#order-list').addEventListener('click',e=>{const id=e.target.closest('[data-done]')?.dataset.done;if(id)markOrderDone(id)});
+}
+
+init();
+</script>
+</body>
+</html>
