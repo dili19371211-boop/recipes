@@ -208,24 +208,19 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','汤':'🍲','主食':'🍚','凉菜':'🥗'};return map[d.category]||'🍽️'}
 
 async function ghGet(path){
-  const hasToken=CONFIG.token&&CONFIG.token.trim();
-  const url=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`;
-  const headers={Accept:'application/vnd.github+json'};
-  if(hasToken)headers.Authorization=`Bearer ${CONFIG.token.trim()}`;
-  const res=await fetch(url,{headers,cache:'no-store'});
+  const url=`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`;
+  const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
   if(res.status===404)return{data:null,sha:null};
   if(!res.ok)throw new Error(`读取失败 (${res.status})`);
   const json=await res.json();
   return{data:JSON.parse(b64Decode(json.content)),sha:json.sha};
 }
 async function ghPut(path,data,sha,message){
-  const hasToken=CONFIG.token&&CONFIG.token.trim();
-  if(!hasToken)throw new Error('未配置 GitHub Token');
   const body={message:message||`更新 ${path}`,content:b64Encode(JSON.stringify(data,null,2)),branch:CONFIG.branch};
   if(sha)body.sha=sha;
-  const res=await fetch(`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`,{
+  const res=await fetch(`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`,{
     method:'PUT',
-    headers:{Authorization:`Bearer ${CONFIG.token.trim()}`,'Content-Type':'application/json',Accept:'application/vnd.github+json'},
+    headers:{'Content-Type':'application/json',Accept:'application/vnd.github+json'},
     body:JSON.stringify(body)
   });
   const json=await res.json().catch(()=>({}));
