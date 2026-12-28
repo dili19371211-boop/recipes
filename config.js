@@ -3,7 +3,7 @@ const CONFIG = {
   owner: 'dili19371211-boop',   // 你的 GitHub 用户名
   repo: 'recipes',                  // 仓库名
   branch: 'main',                   // 分支
-  token: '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',                        // 你的 Fine-grained Token（只需 Contents 读写权限）
+  token: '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',                        // 你的 Fine-grained Token（只需 Contents 读写权限）
   dishesPath: 'data/dishes.json',
   ordersPath: 'data/orders.json',
   adminPin: '4578'                  // 管理入口密码，自己改
