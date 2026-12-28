@@ -31,6 +31,22 @@
       "total": 0,
       "createdAt": "2026-12-28T07:18:34.669Z",
       "status": "done"
+    },
+    {
+      "id": "my70v5uen72n3",
+      "customer": "未填写",
+      "note": "",
+      "items": [
+        {
+          "id": "d1",
+          "name": "西兰花胡萝卜炒牛肉",
+          "price": 10,
+          "qty": 2
+        }
+      ],
+      "total": 20,
+      "createdAt": "2026-12-28T08:35:26.679Z",
+      "status": "pending"
     }
   ]
 }
