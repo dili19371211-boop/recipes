@@ -157,6 +157,28 @@
       "total": 32,
       "createdAt": "2026-12-29T00:49:37.950Z",
       "status": "pending"
+    },
+    {
+      "id": "my7zucro99meu",
+      "customer": "未填写",
+      "note": "",
+      "items": [
+        {
+          "id": "d1",
+          "name": "西兰花胡萝卜炒牛肉",
+          "price": 10,
+          "qty": 1
+        },
+        {
+          "id": "d3",
+          "name": "蒜蓉油麦菜",
+          "price": 0,
+          "qty": 1
+        }
+      ],
+      "total": 10,
+      "createdAt": "2026-12-29T00:54:35.558Z",
+      "status": "pending"
     }
   ]
 }
