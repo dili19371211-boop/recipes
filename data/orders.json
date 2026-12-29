@@ -129,6 +129,34 @@
       "total": 21,
       "createdAt": "2026-12-29T00:19:05.533Z",
       "status": "done"
+    },
+    {
+      "id": "my7znz4u96kbo",
+      "customer": "莴笋炒肉换成莴笋炒胡萝卜",
+      "note": "",
+      "items": [
+        {
+          "id": "my7ynlpnmit8c",
+          "name": "香辣肉丝",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "d2",
+          "name": "莴笋炒猪肉",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "d1",
+          "name": "西兰花胡萝卜炒牛肉",
+          "price": 10,
+          "qty": 1
+        }
+      ],
+      "total": 32,
+      "createdAt": "2026-12-29T00:49:37.950Z",
+      "status": "pending"
     }
   ]
 }
