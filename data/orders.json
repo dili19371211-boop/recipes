@@ -255,6 +255,28 @@
       "total": 25,
       "createdAt": "2026-12-29T02:03:56.589Z",
       "status": "done"
+    },
+    {
+      "id": "my83n46s6ggpb",
+      "customer": "11",
+      "note": "",
+      "items": [
+        {
+          "id": "my7ynlpnmit8c",
+          "name": "香辣肉丝",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "my81mswn5a4co",
+          "name": "溜肉段",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "total": 36,
+      "createdAt": "2026-12-29T02:40:56.309Z",
+      "status": "pending"
     }
   ]
 }
