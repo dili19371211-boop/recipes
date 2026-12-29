@@ -6,106 +6,186 @@
 <title>家庭菜谱点单</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--primary:#e85d2a;--primary-dark:#c94a1c;--bg:#faf7f2;--card:#fff;--text:#2c2c2c;--muted:#8a8a8a;--border:#eee;--success:#2e9e5b;--danger:#d64545}
+:root{
+  --primary:#e6602c;--primary-dark:#c94a1c;--primary-soft:#fff0e8;
+  --bg:#fbf8f3;--card:#fff;--text:#2b2622;--muted:#8c837a;
+  --border:#f0e8df;--success:#2e9e5b;--danger:#d64545;
+  --shadow:0 4px 16px rgba(70,45,20,.07);
+}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding-bottom:90px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
+  background:radial-gradient(circle at top left,#fff6ee 0,var(--bg) 35%);
+  color:var(--text);padding-bottom:96px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
 button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit;font-size:14px}
+input,textarea,select{font-family:inherit;font-size:14px}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
-.center{text-align:center;padding:24px}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-header h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap}
-nav{display:flex;gap:4px;align-items:center}
-nav button{border:none;background:transparent;padding:6px 12px;border-radius:999px;font-size:14px;color:var(--muted);transition:all .15s}
-nav button.active{background:var(--primary);color:#fff;font-weight:600}
-.user-pill{font-size:12px;background:#f3eee6;color:#6b5a45;padding:4px 10px;border-radius:999px;border:none;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{padding:16px;max-width:1000px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.center{text-align:center;padding:28px}
+
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+header h1{font-size:17px;margin:0;font-weight:800;white-space:nowrap;letter-spacing:.2px}
+.header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav{display:flex;gap:4px;background:#f5efe7;padding:3px;border-radius:999px}
+nav button{border:none;background:transparent;padding:5px 12px;border-radius:999px;font-size:13px;color:#7b6f62;transition:all .18s}
+nav button.active{background:var(--primary);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(230,96,44,.25)}
+.user-pill{
+  font-size:12px;background:#fff;color:#6b5a45;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--border);max-width:120px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.03);
+}
+
+main{padding:12px 14px;max-width:1040px;margin:0 auto}
+
+/* 分类栏 */
+.category-bar{
+  display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;
+  scrollbar-width:none;position:sticky;top:54px;z-index:45;
+  background:linear-gradient(to bottom,var(--bg) 70%,rgba(251,248,243,0));
+}
+.category-bar::-webkit-scrollbar{display:none}
+.cat-pill{
+  flex:0 0 auto;border:1px solid var(--border);background:#fff;color:#6f6357;
+  border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.03);transition:all .18s;
+}
+.cat-pill.active{
+  background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(230,96,44,.28);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
-.dish-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;transition:transform .1s;cursor:pointer}
-.dish-card:active{transform:scale(.99)}
-.dish-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#fde3d4,#fbd0b8);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+
+.dish-card{
+  background:var(--card);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8);
+  display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s;cursor:pointer;
+}
+.dish-card:active{transform:scale(.985)}
+.dish-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#ffe8d9,#fdd5bd);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;position:relative}
 .dish-img img{width:100%;height:100%;object-fit:cover;display:block}
-.dish-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
-.dish-name{font-size:15px;font-weight:600;line-height:1.3}
-.dish-ingredients{font-size:12px;color:var(--muted);flex:1}
-.dish-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.dish-price{color:var(--primary);font-weight:700;font-size:14px}
-.add-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;transition:background .15s}
+.fav-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#d64545;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.dish-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:5px}
+.dish-name{font-size:15px;font-weight:700;line-height:1.3}
+.dish-ingredients{font-size:12px;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dish-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;gap:6px}
+.dish-price{color:var(--primary);font-weight:800;font-size:14px}
+.add-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;transition:background .15s;white-space:nowrap}
 .add-btn:active{background:var(--primary-dark)}
-#cart-bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:976px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;z-index:60;animation:slideUp .2s ease}
+.add-btn.added{background:#2e9e5b}
+
+#cart-bar{
+  position:fixed;bottom:12px;left:12px;right:12px;max-width:1000px;margin:0 auto;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-radius:20px;box-shadow:0 10px 32px rgba(60,35,10,.18);
+  padding:10px 14px 10px 18px;display:flex;align-items:center;justify-content:space-between;
+  z-index:70;border:1px solid rgba(255,255,255,.8);animation:slideUp .2s ease;
+}
 @keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 #cart-bar .info{display:flex;flex-direction:column}
 #cart-count{font-size:12px;color:var(--muted)}
-#cart-total{font-size:17px;font-weight:700;color:var(--primary)}
-#open-cart-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600}
-#cart-drawer,#dish-modal,#dish-detail-modal,#name-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s}
+#cart-total{font-size:17px;font-weight:800;color:var(--primary)}
+#open-cart-btn{border:none;background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 5px 14px rgba(230,96,44,.28)}
+
+#cart-drawer,#dish-modal,#dish-detail-modal,#name-modal{
+  position:fixed;inset:0;background:rgba(30,20,10,.48);z-index:120;
+  display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s;padding:0;
+}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#cart-drawer .panel,#dish-modal .panel,#dish-detail-modal .panel,#name-modal .panel{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px;max-height:88vh;overflow-y:auto;animation:slideUp .2s ease}
+#cart-drawer .panel,#dish-modal .panel,#dish-detail-modal .panel,#name-modal .panel{
+  background:#fff;width:100%;max-width:540px;border-radius:22px 22px 0 0;
+  padding:20px;max-height:88vh;overflow-y:auto;animation:slideUp .22s ease;
+  box-shadow:0 -10px 40px rgba(0,0,0,.14);
+}
 .drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .drawer-header h2{margin:0;font-size:17px}
 .list{display:flex;flex-direction:column;gap:8px}
 .cart-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
 .cart-item:last-child{border-bottom:none}
-.cart-item-name{font-size:14px;font-weight:500}
+.cart-item-name{font-size:14px;font-weight:600}
 .cart-item-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .qty-control{display:flex;align-items:center;gap:10px}
 .qty-control button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center}
-.qty-control span{min-width:20px;text-align:center;font-weight:600}
+.qty-control span{min-width:20px;text-align:center;font-weight:700}
+
 .order-form{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.order-form input,.order-form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none;transition:border .15s}
+.order-form input,.order-form textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none;transition:border .15s;background:#fff}
 .order-form input:focus,.order-form textarea:focus{border-color:var(--primary)}
-.customer-bar{display:flex;align-items:center;justify-content:space-between;background:#faf7f2;border-radius:10px;padding:8px 12px;font-size:13px}
-.btn-primary{border:none;background:var(--primary);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;transition:background .15s}
-.btn-primary:active{background:var(--primary-dark)}
-.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.customer-bar{display:flex;align-items:center;justify-content:space-between;background:#faf5ee;border-radius:12px;padding:9px 12px;font-size:13px}
+
+.btn-primary{border:none;background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;transition:opacity .15s,transform .1s;box-shadow:0 4px 12px rgba(230,96,44,.22)}
+.btn-primary:active{transform:scale(.98);opacity:.9}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed}
 .btn-block{width:100%;padding:12px;font-size:15px}
 .btn-ghost{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px}
-.btn-ghost.danger{color:var(--danger)}
-.btn-ghost:active{background:#f5f5f5}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.btn-ghost.danger{color:var(--danger);border-color:#f3d6d6}
+.btn-ghost:active{background:#f8f5f0}
+
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
 .card h2{margin:0 0 8px;font-size:17px}
-.card input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0}
+.card input{width:100%;border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin:10px 0;outline:none}
+.card input:focus{border-color:var(--primary)}
 .card .btn-primary{width:100%}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
-.admin-tabs{display:flex;gap:8px;margin-bottom:16px;align-items:center;justify-content:space-between}
-.admin-tabs .tabs-left{display:flex;gap:8px}
-.admin-tabs button{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px 16px;font-size:14px}
-.admin-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.toolbar{display:flex;gap:8px;margin-bottom:12px}
-.admin-dish{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04);gap:8px}
-.admin-dish-name{font-size:14px;font-weight:600}
+
+.admin-tabs{display:flex;gap:8px;margin-bottom:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.admin-tabs .tabs-left{display:flex;gap:8px;flex-wrap:wrap}
+.admin-tabs button{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600}
+.admin-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(230,96,44,.22)}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+
+.admin-dish,.online-item{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid var(--border);gap:8px}
+.admin-dish-name{font-size:14px;font-weight:700}
 .admin-dish-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .admin-dish-actions{display:flex;gap:6px;flex-shrink:0}
-.order-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);border-left:3px solid var(--primary)}
-.order-card.done{border-left-color:var(--success);opacity:.75}
-.order-head{display:flex;align-items:center;justify-content:space-between}
+
+.order-card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid var(--border);border-left:4px solid var(--primary)}
+.order-card.done{border-left-color:var(--success);opacity:.78}
+.order-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .order-time{font-size:12px;color:var(--muted)}
 .order-note{font-size:13px;color:var(--muted);margin:6px 0}
 .order-items{margin:8px 0;padding-left:18px;font-size:14px}
 .order-items li{margin:2px 0}
-.order-total{font-size:14px;font-weight:600;color:var(--primary);margin-top:4px}
+.order-total{font-size:14px;font-weight:700;color:var(--primary);margin-top:4px}
 .order-actions{margin-top:10px;display:flex;justify-content:flex-end}
+
+.online-item.kicked{opacity:.55;background:#faf7f4}
+.online-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-tag{font-size:10px;background:#eef4ff;color:#3b6fd8;padding:2px 7px;border-radius:999px;font-weight:700}
+.me-tag{font-size:10px;background:#e9f7ee;color:#2e9e5b;padding:2px 7px;border-radius:999px;font-weight:700}
+.online-actions{display:flex;gap:6px;flex-shrink:0}
+
 .form{display:flex;flex-direction:column;gap:10px}
 .form label{font-size:13px;color:var(--muted);margin-top:4px}
-.form input,.form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:9px 12px;outline:none}
-.form input:focus,.form textarea:focus{border-color:var(--primary)}
+.form input,.form textarea,.form select{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none;background:#fff}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--primary)}
+.check-row{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:2px}
+.check-row input{width:auto;margin:0}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
-.image-preview{width:100%;aspect-ratio:4/3;border-radius:12px;background:#f7f2ea;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:36px;color:#c9b8a4}
+
+.image-preview{width:100%;aspect-ratio:4/3;border-radius:14px;background:#f7f2ea;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:38px;color:#c9b8a4;border:1px dashed #e5d8c8}
 .image-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .upload-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .file-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;background:#fff;cursor:pointer}
 .file-btn input{display:none}
-.detail-img{width:100%;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#fde3d4,#fbd0b8);display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;margin-bottom:12px}
+
+.detail-img{width:100%;aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,#ffe8d9,#fdd5bd);display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden;margin-bottom:12px}
 .detail-img img{width:100%;height:100%;object-fit:cover;display:block}
-.detail-title{font-size:19px;font-weight:700;margin:0 0 4px}
+.detail-title{font-size:20px;font-weight:800;margin:0 0 4px}
 .detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.tag{font-size:12px;background:#f3eee6;color:#6b5a45;border-radius:999px;padding:3px 10px}
-.detail-section-title{font-size:14px;font-weight:700;margin:14px 0 6px}
-.steps-list{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+.tag{font-size:12px;background:#f5efe7;color:#6b5a45;border-radius:999px;padding:3px 10px}
+.detail-section-title{font-size:14px;font-weight:800;margin:14px 0 6px}
+.steps-list{margin:0;padding-left:20px;font-size:14px;line-height:1.85}
 .steps-list li{margin-bottom:4px}
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:999;max-width:80vw;text-align:center}
+
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(30,25,20,.88);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:999;max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.success{background:var(--success)}
 #toast.error{background:var(--danger)}
@@ -115,7 +195,7 @@ main{padding:16px;max-width:1000px;margin:0 auto}
 
 <header>
   <h1>🍽️ 家庭菜谱</h1>
-  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+  <div class="header-right">
     <button id="user-pill" class="user-pill" title="点击修改名字">👤 未填写</button>
     <nav>
       <button id="tab-menu" class="active" data-view="menu">点菜</button>
@@ -126,8 +206,9 @@ main{padding:16px;max-width:1000px;margin:0 auto}
 
 <main>
   <section id="view-menu">
+    <div id="category-bar" class="category-bar"></div>
     <div id="menu-grid" class="grid"></div>
-    <div id="menu-empty" class="empty center muted hidden">还没有菜谱，去「管理」里加一道吧</div>
+    <div id="menu-empty" class="empty center muted hidden">该分类下还没有菜谱，去「管理」里加一道吧</div>
   </section>
 
   <section id="view-admin" class="hidden">
@@ -144,6 +225,7 @@ main{padding:16px;max-width:1000px;margin:0 auto}
         <div class="tabs-left">
           <button class="active" data-tab="dishes">菜谱管理</button>
           <button data-tab="orders">订单管理</button>
+          <button data-tab="online">在线用户</button>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           <span id="admin-badge" class="muted"></span>
@@ -165,6 +247,14 @@ main{padding:16px;max-width:1000px;margin:0 auto}
         </div>
         <div id="order-list" class="list"></div>
       </div>
+
+      <div id="admin-online" class="hidden">
+        <div class="toolbar">
+          <button id="refresh-online-btn" class="btn-ghost">刷新在线状态</button>
+          <span id="online-summary" class="muted"></span>
+        </div>
+        <div id="online-list" class="list"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -174,7 +264,7 @@ main{padding:16px;max-width:1000px;margin:0 auto}
     <div id="cart-count">已选 0 道</div>
     <div id="cart-total"></div>
   </div>
-  <button id="open-cart-btn" class="btn-primary">查看购物车</button>
+  <button id="open-cart-btn">查看购物车</button>
 </div>
 
 <div id="cart-drawer" class="hidden">
@@ -213,7 +303,18 @@ main{padding:16px;max-width:1000px;margin:0 auto}
       <input id="dish-name" placeholder="例如：蒜蓉油麦菜">
 
       <label>分类</label>
-      <input id="dish-category" placeholder="荤菜 / 素菜 / 汤 / 主食">
+      <select id="dish-category">
+        <option value="荤菜">荤菜</option>
+        <option value="素菜">素菜</option>
+        <option value="凉菜">凉菜</option>
+        <option value="最爱">最爱</option>
+        <option value="汤">汤</option>
+        <option value="主食">主食</option>
+        <option value="其他">其他</option>
+      </select>
+      <label class="check-row">
+        <input type="checkbox" id="dish-favorite"> 标记为「最爱」（会出现在最爱分类）
+      </label>
 
       <label>价格（可留空）</label>
       <input id="dish-price" type="number" placeholder="0">
@@ -246,7 +347,7 @@ main{padding:16px;max-width:1000px;margin:0 auto}
 <div id="name-modal" class="hidden">
   <div class="panel">
     <h2>欢迎来点菜 👋</h2>
-    <p class="muted">请输入你的名字（不用密码），方便厨师知道是谁点的菜。</p>
+    <p class="muted">输入你的名字即可点菜（无需密码）。当前最多 10 人同时在线。</p>
     <div class="form" style="margin-top:12px">
       <input id="name-input" placeholder="例如：小王 / 爸爸 / 3号桌" maxlength="20">
       <button id="name-confirm-btn" class="btn-primary btn-block">开始点菜</button>
@@ -266,7 +367,14 @@ function toast(msg,type='info'){const el=$('#toast');el.textContent=msg;el.class
 function b64Encode(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
 function b64Decode(b64){const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','汤':'🍲','主食':'🍚','凉菜':'🥗'};return map[d?.category]||'🍽️'}
+function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','凉菜':'🥗','最爱':'⭐','汤':'🍲','主食':'🍚','其他':'🍽️'};return map[d?.category]||'🍽️'}
+
+function getSessionId(){
+  let id=sessionStorage.getItem('recipe_session_id');
+  if(!id){id='s_'+uid();sessionStorage.setItem('recipe_session_id',id)}
+  return id;
+}
+const SESSION_ID=getSessionId();
 
 async function ghGet(path){
   const controller=new AbortController();
@@ -313,10 +421,7 @@ async function ghUploadImage(filename, base64Content){
       const check=await fetch(`${CONFIG.proxyBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}?ref=${CONFIG.branch}&t=${Date.now()}`,{
         headers:{Accept:'application/vnd.github+json'},cache:'no-store',signal:controller.signal
       });
-      if(check.ok){
-        const j=await check.json();
-        sha=j.sha||null;
-      }
+      if(check.ok){const j=await check.json();sha=j.sha||null}
     }catch(e){}
     const body={message:`上传菜品图片 ${filename}`,content:base64Content,branch:CONFIG.branch};
     if(sha)body.sha=sha;
@@ -340,12 +445,11 @@ function compressImage(file, maxWidth=800, quality=0.78){
     reader.onload=e=>{
       const img=new Image();
       img.onload=()=>{
-        let w=img.width, h=img.height;
+        let w=img.width,h=img.height;
         if(w>maxWidth){h=Math.round(h*maxWidth/w);w=maxWidth}
         const canvas=document.createElement('canvas');
         canvas.width=w;canvas.height=h;
-        const ctx=canvas.getContext('2d');
-        ctx.drawImage(img,0,0,w,h);
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
         resolve(canvas.toDataURL('image/jpeg',quality));
       };
       img.onerror=reject;
@@ -355,6 +459,8 @@ function compressImage(file, maxWidth=800, quality=0.78){
     reader.readAsDataURL(file);
   });
 }
+
+const CATEGORIES=['全部','荤菜','素菜','凉菜','最爱'];
 
 const state={
   dishes:[],
@@ -366,56 +472,180 @@ const state={
   adminName:'',
   editingDishId:null,
   currentView:'menu',
+  currentAdminTab:'dishes',
   cartDrawerOpen:false,
   customerName:localStorage.getItem('customerName')||'',
   pendingImageData:null,
-  viewingDishId:null
+  viewingDishId:null,
+  activeCategory:'全部',
+  kickedOut:false
 };
 
 function defaultDishes(){
   return[
-    {id:uid(),name:'西兰花胡萝卜炒牛肉',category:'荤菜',price:0,image:'',ingredients:['牛肉','西兰花','胡萝卜'],steps:['牛肉切片腌制10分钟','西兰花焯水','先炒牛肉盛出','炒胡萝卜西兰花后回锅'],available:true},
-    {id:uid(),name:'香菇金针菇莴笋炒猪肉',category:'荤菜',price:0,image:'',ingredients:['猪肉','香菇','金针菇','莴笋'],steps:['猪肉切片腌制','香菇金针菇莴笋切片','先炒肉盛出','炒配菜后回锅'],available:true},
-    {id:uid(),name:'蒜蓉油麦菜',category:'素菜',price:0,image:'',ingredients:['油麦菜','大蒜'],steps:['油麦菜洗净切段','蒜切末分两份','热油炒香一半蒜末','大火快炒油麦菜','出锅前撒另一半蒜末'],available:true}
+    {id:uid(),name:'西兰花胡萝卜炒牛肉',category:'荤菜',price:0,image:'',ingredients:['牛肉','西兰花','胡萝卜'],steps:['牛肉切片腌制10分钟','西兰花焯水','先炒牛肉盛出','炒胡萝卜西兰花后回锅'],available:true,favorite:true},
+    {id:uid(),name:'香菇金针菇莴笋炒猪肉',category:'荤菜',price:0,image:'',ingredients:['猪肉','香菇','金针菇','莴笋'],steps:['猪肉切片腌制','香菇金针菇莴笋切片','先炒肉盛出','炒配菜后回锅'],available:true,favorite:false},
+    {id:uid(),name:'蒜蓉油麦菜',category:'素菜',price:0,image:'',ingredients:['油麦菜','大蒜'],steps:['油麦菜洗净切段','蒜切末分两份','热油炒香一半蒜末','大火快炒油麦菜','出锅前撒另一半蒜末'],available:true,favorite:false}
   ];
 }
 
+/* ---------- 在线状态 ---------- */
+function presencePath(){return CONFIG.presencePath||'data/presence.json'}
+
+function cleanSessions(sessions){
+  const now=Date.now(),out={};
+  Object.entries(sessions||{}).forEach(([id,s])=>{
+    if(!s)return;
+    const age=now-(s.lastSeen||0);
+    if(s.kicked){
+      if(age<120000)out[id]=s;
+    }else if(age<65000){
+      out[id]=s;
+    }
+  });
+  return out;
+}
+
+function countActiveNonAdmin(sessions,excludeId){
+  const now=Date.now();
+  return Object.entries(sessions||{}).filter(([id,s])=>{
+    if(id===excludeId)return false;
+    if(!s||s.isAdmin||s.kicked)return false;
+    return now-(s.lastSeen||0)<65000;
+  }).length;
+}
+
+let presenceBusy=false;
+
+async function syncPresence(action='heartbeat',payload={}){
+  if(presenceBusy && action==='heartbeat')return{busy:true};
+  presenceBusy=true;
+  try{
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        const {data,sha}=await ghGet(presencePath());
+        let sessions=(data&&data.sessions)?{...data.sessions}:{};
+        let cleaned=cleanSessions(sessions);
+
+        const mine=cleaned[SESSION_ID];
+        if(mine&&mine.kicked&&!state.isAdmin){
+          state.kickedOut=true;
+          localStorage.removeItem('customerName');
+          state.customerName='';
+          updateUserPill();
+          $('#name-modal').classList.add('hidden');
+          alert('你已被管理员移出在线，暂时无法点菜。请稍后刷新页面重试。');
+          return{kicked:true};
+        }
+
+        if(action==='register_user'){
+          if(countActiveNonAdmin(cleaned,SESSION_ID)>=10){
+            return{full:true};
+          }
+          cleaned[SESSION_ID]={name:payload.name,isAdmin:false,lastSeen:Date.now(),kicked:false};
+        }else if(action==='register_admin'){
+          cleaned[SESSION_ID]={name:payload.name,isAdmin:true,lastSeen:Date.now(),kicked:false};
+        }else if(action==='heartbeat'){
+          if(!state.customerName&&!state.isAdmin)return{sessions:cleaned};
+          if(!state.isAdmin&&!cleaned[SESSION_ID]){
+            if(countActiveNonAdmin(cleaned,SESSION_ID)>=10)return{full:true};
+          }
+          cleaned[SESSION_ID]={
+            name:state.isAdmin?state.adminName:state.customerName,
+            isAdmin:state.isAdmin,
+            lastSeen:Date.now(),
+            kicked:false
+          };
+        }else if(action==='kick'){
+          if(cleaned[payload.id]){
+            cleaned[payload.id].kicked=true;
+            cleaned[payload.id].lastSeen=Date.now();
+          }
+        }else if(action==='remove_kicked'){
+          delete cleaned[payload.id];
+        }else if(action==='logout_admin'){
+          delete cleaned[SESSION_ID];
+        }
+
+        const finalClean=cleanSessions(cleaned);
+        await ghPut(presencePath(),{sessions:finalClean},sha,'更新在线状态');
+        return{sessions:finalClean};
+      }catch(e){
+        if(attempt===1){console.warn('presence error',e);return{error:e.message}}
+        await new Promise(r=>setTimeout(r,700));
+      }
+    }
+  }finally{
+    presenceBusy=false;
+  }
+}
+
+let heartbeatTimer=null;
+function startHeartbeat(){
+  if(heartbeatTimer)return;
+  heartbeatTimer=setInterval(async()=>{
+    if(state.kickedOut)return;
+    if(!state.customerName&&!state.isAdmin)return;
+    const res=await syncPresence('heartbeat');
+    if(res&&res.full)toast('当前在线人数已满','error');
+    if(state.isAdmin&&state.currentAdminTab==='online'&&state.currentView==='admin'){
+      loadOnlineUsers();
+    }
+  },15000);
+}
+
+/* ---------- 名字 ---------- */
 function updateUserPill(){
   const el=$('#user-pill');
-  if(state.customerName){
-    el.textContent='👤 '+state.customerName;
-  }else{
-    el.textContent='👤 未填写';
-  }
+  el.textContent=state.customerName?'👤 '+state.customerName:'👤 未填写';
   const cartName=$('#cart-customer-name');
   if(cartName)cartName.textContent=state.customerName||'未填写';
 }
 
-function openNameModal(force=false){
+function openNameModal(){
   $('#name-input').value=state.customerName||'';
   $('#name-modal').classList.remove('hidden');
   setTimeout(()=>$('#name-input').focus(),100);
 }
 
-function confirmName(){
+async function confirmName(){
   const name=$('#name-input').value.trim();
   if(!name){toast('请输入你的名字','error');return}
-  state.customerName=name;
-  localStorage.setItem('customerName',name);
-  updateUserPill();
-  $('#name-modal').classList.add('hidden');
-  toast('你好，'+name,'success');
+  const btn=$('#name-confirm-btn');
+  btn.disabled=true;btn.textContent='检查在线人数…';
+  try{
+    const res=await syncPresence('register_user',{name});
+    if(res.full){
+      toast('当前点菜人数已满（最多10人），请稍后再试','error');
+      return;
+    }
+    if(res.kicked)return;
+    state.customerName=name;
+    state.kickedOut=false;
+    localStorage.setItem('customerName',name);
+    updateUserPill();
+    $('#name-modal').classList.add('hidden');
+    toast('你好，'+name,'success');
+    startHeartbeat();
+  }finally{
+    btn.disabled=false;btn.textContent='开始点菜';
+  }
 }
 
+/* ---------- 菜谱 ---------- */
 async function init(){
   if(!CONFIG.owner||CONFIG.owner==='YOUR_GITHUB_USERNAME'){
     document.body.innerHTML='<div style="padding:40px;text-align:center"><h2>请先配置 config.js</h2><p>填入你的 GitHub 用户名、仓库名和代理地址</p></div>';
     return;
   }
   bindEvents();
+  renderCategoryBar();
   updateUserPill();
+  startHeartbeat();
   if(!state.customerName){
     openNameModal();
+  }else{
+    syncPresence('heartbeat');
   }
   state.dishes=defaultDishes();
   renderMenu();
@@ -428,7 +658,7 @@ async function loadDishes(){
   try{
     const{data,sha}=await ghGet(CONFIG.dishesPath);
     state.dishesSha=sha;
-    if(data&&Array.isArray(data.dishes)) state.dishes=data.dishes;
+    if(data&&Array.isArray(data.dishes))state.dishes=data.dishes;
   }catch(e){
     console.error(e);
     toast('读取菜谱失败，使用默认数据','error');
@@ -448,22 +678,43 @@ function dishImageHtml(d){
   return `<span>${dishEmoji(d)}</span>`;
 }
 
+function filteredDishes(){
+  const list=state.dishes.filter(d=>d.available!==false);
+  if(state.activeCategory==='全部')return list;
+  if(state.activeCategory==='最爱')return list.filter(d=>d.favorite||d.category==='最爱');
+  return list.filter(d=>d.category===state.activeCategory);
+}
+
+function renderCategoryBar(){
+  const bar=$('#category-bar');
+  bar.innerHTML=CATEGORIES.map(c=>`<button class="cat-pill ${state.activeCategory===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
+}
+
 function renderMenu(){
   const grid=$('#menu-grid'),empty=$('#menu-empty');
-  const list=state.dishes.filter(d=>d.available!==false);
-  if(!list.length){grid.innerHTML='';empty.classList.remove('hidden');return}
+  const list=filteredDishes();
+  if(!list.length){
+    grid.innerHTML='';
+    empty.textContent=state.activeCategory==='全部'?'还没有菜谱，去「管理」里加一道吧':`「${state.activeCategory}」分类下还没有菜谱`;
+    empty.classList.remove('hidden');
+    return;
+  }
   empty.classList.add('hidden');
   grid.innerHTML=list.map(d=>{
     const qty=state.cart[d.id]||0;
     const price=d.price>0?`¥${d.price}`:'';
+    const isFav=d.favorite||d.category==='最爱';
     return `<div class="dish-card" data-open-dish="${d.id}">
-      <div class="dish-img">${dishImageHtml(d)}</div>
+      <div class="dish-img">
+        ${dishImageHtml(d)}
+        ${isFav?'<span class="fav-badge">⭐ 最爱</span>':''}
+      </div>
       <div class="dish-body">
         <div class="dish-name">${escapeHtml(d.name)}</div>
         <div class="dish-ingredients">${escapeHtml((d.ingredients||[]).join(' · '))}</div>
         <div class="dish-footer">
           <span class="dish-price">${price}</span>
-          <button class="add-btn" data-add="${d.id}">${qty>0?'已加 '+qty:'加入'}</button>
+          <button class="add-btn ${qty>0?'added':''}" data-add="${d.id}">${qty>0?'已加 '+qty:'加入'}</button>
         </div>
       </div>
     </div>`;
@@ -474,12 +725,11 @@ function openDishDetail(id){
   const dish=state.dishes.find(d=>d.id===id);
   if(!dish)return;
   state.viewingDishId=id;
-  const steps=(dish.steps||[]);
-  const ingredients=(dish.ingredients||[]);
-  const content=`
+  const steps=dish.steps||[],ingredients=dish.ingredients||[];
+  $('#dish-detail-content').innerHTML=`
     <div class="detail-img">${dishImageHtml(dish)}</div>
     <h3 class="detail-title">${escapeHtml(dish.name)}</h3>
-    <div class="muted">${escapeHtml(dish.category||'未分类')}${dish.price>0?' · ¥'+dish.price:''}</div>
+    <div class="muted">${escapeHtml(dish.category||'未分类')}${dish.price>0?' · ¥'+dish.price:''}${(dish.favorite||dish.category==='最爱')?' · ⭐ 最爱':''}</div>
     ${ingredients.length?`<div class="detail-section-title">食材</div><div class="detail-tags">${ingredients.map(x=>`<span class="tag">${escapeHtml(x)}</span>`).join('')}</div>`:''}
     <div class="detail-section-title">做法步骤</div>
     ${steps.length?`<ol class="steps-list">${steps.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ol>`:'<p class="muted">还没有填写做法步骤</p>'}
@@ -488,7 +738,6 @@ function openDishDetail(id){
       <button class="btn-primary" id="detail-add-cart">加入购物车</button>
     </div>
   `;
-  $('#dish-detail-content').innerHTML=content;
   $('#dish-detail-modal').classList.remove('hidden');
 }
 
@@ -497,12 +746,25 @@ function closeDishDetail(){
   state.viewingDishId=null;
 }
 
+/* ---------- 购物车 ---------- */
 function saveCart(){localStorage.setItem('cart',JSON.stringify(state.cart))}
 function cartItems(){return Object.entries(state.cart).map(([id,qty])=>{const dish=state.dishes.find(d=>d.id===id);return dish?{dish,qty}:null}).filter(Boolean)}
 function cartTotal(){return cartItems().reduce((s,it)=>s+(it.dish.price||0)*it.qty,0)}
 function cartCount(){return Object.values(state.cart).reduce((a,b)=>a+b,0)}
-function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;saveCart();renderMenu();updateCartBar();if(state.cartDrawerOpen)renderCartDrawer()}
-function removeFromCart(id){if(!state.cart[id])return;state.cart[id]--;if(state.cart[id]<=0)delete state.cart[id];saveCart();renderMenu();updateCartBar();if(state.cartDrawerOpen)renderCartDrawer()}
+
+function addToCart(id){
+  if(state.kickedOut){alert('你已被移出在线，无法继续点菜');return}
+  state.cart[id]=(state.cart[id]||0)+1;
+  saveCart();renderMenu();updateCartBar();
+  if(state.cartDrawerOpen)renderCartDrawer();
+}
+function removeFromCart(id){
+  if(!state.cart[id])return;
+  state.cart[id]--;
+  if(state.cart[id]<=0)delete state.cart[id];
+  saveCart();renderMenu();updateCartBar();
+  if(state.cartDrawerOpen)renderCartDrawer();
+}
 function updateCartBar(){
   const bar=$('#cart-bar'),n=cartCount();
   if(n<=0){bar.classList.add('hidden');return}
@@ -539,7 +801,10 @@ async function submitOrder(){
   btn.disabled=true;btn.textContent='提交中…';
   try{
     let orders=[],sha=null;
-    try{const fresh=await ghGet(CONFIG.ordersPath);if(fresh.data&&Array.isArray(fresh.data.orders)){orders=fresh.data.orders;sha=fresh.sha}}catch(e){}
+    try{
+      const fresh=await ghGet(CONFIG.ordersPath);
+      if(fresh.data&&Array.isArray(fresh.data.orders)){orders=fresh.data.orders;sha=fresh.sha}
+    }catch(e){}
     const order={
       id:uid(),
       customer:state.customerName,
@@ -554,10 +819,15 @@ async function submitOrder(){
     toast('下单成功！','success');
     state.cart={};saveCart();updateCartBar();renderMenu();closeCart();
     $('#order-note').value='';
-  }catch(e){console.error(e);toast('下单失败：'+e.message,'error')}
-  finally{btn.disabled=false;btn.textContent='提交点单'}
+  }catch(e){
+    console.error(e);
+    toast('下单失败：'+e.message,'error');
+  }finally{
+    btn.disabled=false;btn.textContent='提交点单';
+  }
 }
 
+/* ---------- 视图切换 ---------- */
 function switchView(view){
   state.currentView=view;
   $$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
@@ -566,18 +836,20 @@ function switchView(view){
   if(view==='menu')updateCartBar();
   else state.isAdmin?showAdminPanel():showAdminLogin();
 }
-function tryAdminLogin(){
+
+async function tryAdminLogin(){
   const pin=$('#admin-pin').value.trim();
   let matched=null;
   if(Array.isArray(CONFIG.admins)){
     matched=CONFIG.admins.find(a=>String(a.pin)===pin);
   }
-  if(!matched && CONFIG.adminPin && pin===String(CONFIG.adminPin)){
+  if(!matched&&CONFIG.adminPin&&pin===String(CONFIG.adminPin)){
     matched={name:'管理员',pin:CONFIG.adminPin};
   }
   if(matched){
     state.isAdmin=true;
     state.adminName=matched.name||'管理员';
+    await syncPresence('register_admin',{name:state.adminName});
     $('#admin-badge').textContent='当前：'+state.adminName;
     showAdminPanel();
     toast('已进入管理（'+state.adminName+'）');
@@ -585,27 +857,47 @@ function tryAdminLogin(){
     toast('密码不对','error');
   }
 }
-function adminLogout(){
+
+async function adminLogout(){
   state.isAdmin=false;state.adminName='';
   $('#admin-pin').value='';
+  try{await syncPresence('logout_admin')}catch(e){}
+  if(state.customerName)syncPresence('heartbeat');
   showAdminLogin();
   toast('已退出管理');
 }
-function showAdminLogin(){$('#admin-login').classList.remove('hidden');$('#admin-panel').classList.add('hidden')}
-function showAdminPanel(){$('#admin-login').classList.add('hidden');$('#admin-panel').classList.remove('hidden');renderAdminDishes()}
+
+function showAdminLogin(){
+  $('#admin-login').classList.remove('hidden');
+  $('#admin-panel').classList.add('hidden');
+}
+function showAdminPanel(){
+  $('#admin-login').classList.add('hidden');
+  $('#admin-panel').classList.remove('hidden');
+  renderAdminDishes();
+  if(state.currentAdminTab==='online')loadOnlineUsers();
+  if(state.currentAdminTab==='orders')loadAndRenderOrders();
+}
+
 function switchAdminTab(tab){
+  state.currentAdminTab=tab;
   $$('.admin-tabs .tabs-left button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   $('#admin-dishes').classList.toggle('hidden',tab!=='dishes');
   $('#admin-orders').classList.toggle('hidden',tab!=='orders');
+  $('#admin-online').classList.toggle('hidden',tab!=='online');
   if(tab==='orders')loadAndRenderOrders();
+  if(tab==='online')loadOnlineUsers();
 }
 
+/* ---------- 菜谱管理 ---------- */
 function renderAdminDishes(){
   const list=$('#dish-list');
   if(!state.dishes.length){list.innerHTML='<p class="muted center">还没有菜谱</p>';return}
   list.innerHTML=state.dishes.map(d=>`<div class="admin-dish">
-    <div><div class="admin-dish-name">${escapeHtml(d.name)}</div>
-    <div class="admin-dish-meta">${escapeHtml(d.category||'未分类')} · ${escapeHtml((d.ingredients||[]).join(', '))}</div></div>
+    <div>
+      <div class="admin-dish-name">${escapeHtml(d.name)} ${(d.favorite||d.category==='最爱')?'⭐':''}</div>
+      <div class="admin-dish-meta">${escapeHtml(d.category||'未分类')} · ${escapeHtml((d.ingredients||[]).join(', '))}</div>
+    </div>
     <div class="admin-dish-actions">
       <button class="btn-ghost" data-edit="${d.id}">编辑</button>
       <button class="btn-ghost danger" data-del="${d.id}">删除</button>
@@ -615,11 +907,8 @@ function renderAdminDishes(){
 
 function updateImagePreview(src){
   const box=$('#dish-image-preview');
-  if(src){
-    box.innerHTML=`<img src="${escapeHtml(src)}" alt="预览">`;
-  }else{
-    box.innerHTML='🍽️';
-  }
+  if(src)box.innerHTML=`<img src="${escapeHtml(src)}" alt="预览">`;
+  else box.innerHTML='🍽️';
 }
 
 function openDishModal(id){
@@ -628,7 +917,13 @@ function openDishModal(id){
   const dish=id?state.dishes.find(d=>d.id===id):null;
   $('#dish-modal-title').textContent=dish?'编辑菜谱':'新增菜谱';
   $('#dish-name').value=dish?.name||'';
-  $('#dish-category').value=dish?.category||'';
+  const cat=dish?.category||'荤菜';
+  const sel=$('#dish-category');
+  if(![...sel.options].some(o=>o.value===cat)){
+    const opt=document.createElement('option');opt.value=cat;opt.textContent=cat;sel.appendChild(opt);
+  }
+  sel.value=cat;
+  $('#dish-favorite').checked=!!(dish?.favorite||dish?.category==='最爱');
   $('#dish-price').value=dish?.price||'';
   $('#dish-image').value=dish?.image||'';
   $('#dish-ingredients').value=(dish?.ingredients||[]).join(', ');
@@ -652,37 +947,35 @@ async function saveDish(){
   try{
     const dishId=state.editingDishId||uid();
     let imageUrl=$('#dish-image').value.trim();
-
     if(state.pendingImageData){
       const filename=`${dishId}_${Date.now()}.jpg`;
       const base64=state.pendingImageData.split(',')[1];
       toast('正在上传图片…');
       imageUrl=await ghUploadImage(filename,base64);
     }
-
+    const cat=$('#dish-category').value;
+    const fav=$('#dish-favorite').checked||cat==='最爱';
     const dishData={
-      id:dishId,
-      name,
-      category:$('#dish-category').value.trim(),
+      id:dishId,name,
+      category:cat,
+      favorite:fav,
       price:parseFloat($('#dish-price').value)||0,
       image:imageUrl,
       ingredients:$('#dish-ingredients').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
       steps:$('#dish-steps').value.split('\n').map(s=>s.trim()).filter(Boolean),
       available:true
     };
-
     if(state.editingDishId){
       const idx=state.dishes.findIndex(d=>d.id===state.editingDishId);
       if(idx>=0)state.dishes[idx]=dishData;
     }else{
       state.dishes.push(dishData);
     }
-
     await saveDishes(`${state.adminName||'管理员'} ${state.editingDishId?'编辑菜谱':'新增菜谱'}：${name}`);
     closeDishModal();
     renderAdminDishes();
     renderMenu();
-    toast('已保存（图片如未立刻显示，等30秒刷新即可）','success');
+    toast('已保存','success');
   }catch(e){
     console.error(e);
     toast('保存失败：'+e.message,'error');
@@ -700,6 +993,7 @@ async function deleteDish(id){
   }catch(e){toast('删除失败：'+e.message,'error')}
 }
 
+/* ---------- 订单管理 ---------- */
 async function loadAndRenderOrders(){
   const list=$('#order-list');
   list.innerHTML='<p class="muted center">加载中…</p>';
@@ -740,10 +1034,68 @@ async function markOrderDone(id){
   }catch(e){toast('操作失败：'+e.message,'error')}
 }
 
+/* ---------- 在线用户管理 ---------- */
+async function loadOnlineUsers(){
+  const list=$('#online-list');
+  list.innerHTML='<p class="muted center">加载中…</p>';
+  try{
+    const{data}=await ghGet(presencePath());
+    const cleaned=cleanSessions(data?.sessions||{});
+    const entries=Object.entries(cleaned).sort((a,b)=>(b[1].lastSeen||0)-(a[1].lastSeen||0));
+    const activeUsers=entries.filter(([id,s])=>!s.kicked&&!s.isAdmin);
+    const admins=entries.filter(([id,s])=>!s.kicked&&s.isAdmin);
+    $('#online-summary').textContent=`普通用户 ${activeUsers.length}/10 · 管理员 ${admins.length}`;
+    if(!entries.length){list.innerHTML='<p class="muted center">暂无在线用户</p>';return}
+    list.innerHTML=entries.map(([id,s])=>{
+      const isMe=id===SESSION_ID;
+      const status=s.kicked?'已被移出':(s.isAdmin?'管理员':'点菜用户');
+      const ago=Math.max(0,Math.round((Date.now()-(s.lastSeen||0))/1000));
+      return `<div class="online-item ${s.kicked?'kicked':''}">
+        <div>
+          <div class="online-name">${escapeHtml(s.name||'未命名')}
+            ${isMe?'<span class="me-tag">我</span>':''}
+            ${s.isAdmin?'<span class="admin-tag">管理员</span>':''}
+          </div>
+          <div class="muted">${status} · ${ago}秒前活跃</div>
+        </div>
+        <div class="online-actions">
+          ${(!s.isAdmin&&!s.kicked&&!isMe)?`<button class="btn-ghost danger" data-kick="${id}">踢出</button>`:''}
+          ${s.kicked?`<button class="btn-ghost" data-un-kick="${id}">清除记录</button>`:''}
+        </div>
+      </div>`;
+    }).join('');
+  }catch(e){
+    list.innerHTML=`<p class="muted center">读取在线状态失败：${escapeHtml(e.message)}</p>`;
+  }
+}
+
+async function kickUser(id){
+  if(!confirm('确定将该用户踢出在线吗？'))return;
+  try{
+    await syncPresence('kick',{id});
+    toast('已踢出','success');
+    loadOnlineUsers();
+  }catch(e){toast('操作失败：'+e.message,'error')}
+}
+
+async function removeKicked(id){
+  try{
+    await syncPresence('remove_kicked',{id});
+    toast('已清除');
+    loadOnlineUsers();
+  }catch(e){toast('操作失败：'+e.message,'error')}
+}
+
+/* ---------- 事件绑定 ---------- */
 function bindEvents(){
   $$('nav button').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
 
-  $('#user-pill').addEventListener('click',()=>openNameModal(true));
+  $('#category-bar').addEventListener('click',e=>{
+    const cat=e.target.closest('[data-cat]')?.dataset.cat;
+    if(cat){state.activeCategory=cat;renderCategoryBar();renderMenu();}
+  });
+
+  $('#user-pill').addEventListener('click',openNameModal);
   $('#name-confirm-btn').addEventListener('click',confirmName);
   $('#name-input').addEventListener('keydown',e=>{if(e.key==='Enter')confirmName()});
 
@@ -757,7 +1109,7 @@ function bindEvents(){
   $('#open-cart-btn').addEventListener('click',openCart);
   $('#close-cart-btn').addEventListener('click',closeCart);
   $('#cart-drawer').addEventListener('click',e=>{if(e.target.id==='cart-drawer')closeCart()});
-  $('#cart-change-name-btn').addEventListener('click',()=>{closeCart();openNameModal(true)});
+  $('#cart-change-name-btn').addEventListener('click',()=>{closeCart();openNameModal()});
   $('#cart-items').addEventListener('click',e=>{
     const dec=e.target.closest('[data-dec]')?.dataset.dec;
     const inc=e.target.closest('[data-inc]')?.dataset.inc;
@@ -768,8 +1120,7 @@ function bindEvents(){
 
   $('#close-detail-btn').addEventListener('click',closeDishDetail);
   $('#dish-detail-modal').addEventListener('click',e=>{
-    if(e.target.id==='dish-detail-modal'){closeDishDetail();return}
-    if(e.target.id==='detail-close-bottom'){closeDishDetail();return}
+    if(e.target.id==='dish-detail-modal'||e.target.id==='detail-close-bottom'){closeDishDetail();return}
     if(e.target.id==='detail-add-cart'){
       if(state.viewingDishId){addToCart(state.viewingDishId);toast('已加入购物车','success');closeDishDetail();}
     }
@@ -807,8 +1158,7 @@ function bindEvents(){
       state.pendingImageData=dataUrl;
       updateImagePreview(dataUrl);
     }catch(err){
-      console.error(err);
-      toast('图片处理失败','error');
+      console.error(err);toast('图片处理失败','error');
     }
   });
 
@@ -822,6 +1172,14 @@ function bindEvents(){
   $('#order-list').addEventListener('click',e=>{
     const id=e.target.closest('[data-done]')?.dataset.done;
     if(id)markOrderDone(id);
+  });
+
+  $('#refresh-online-btn').addEventListener('click',loadOnlineUsers);
+  $('#online-list').addEventListener('click',e=>{
+    const kickId=e.target.closest('[data-kick]')?.dataset.kick;
+    const unKickId=e.target.closest('[data-un-kick]')?.dataset.unKick;
+    if(kickId)kickUser(kickId);
+    if(unKickId)removeKicked(unKickId);
   });
 }
 
