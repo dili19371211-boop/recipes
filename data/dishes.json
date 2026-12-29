@@ -22,12 +22,14 @@
     {
       "id": "d2",
       "name": "莴笋炒猪肉",
-      "category": "荤菜",
+      "category": "小荤菜",
       "price": 11,
-      "image": "",
+      "image": "https://dili19371211-boop.github.io/recipes/images/d2_1798508271994.jpg",
       "ingredients": [
         "猪肉",
-        "莴笋"
+        "莴笋",
+        "小米辣",
+        "青椒"
       ],
       "steps": [
         "猪肉切片腌制",
