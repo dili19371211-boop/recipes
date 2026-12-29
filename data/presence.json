@@ -1,9 +1,9 @@
 {
   "sessions": {
     "s_my82towrge864": {
-      "name": "小王",
-      "isAdmin": false,
-      "lastSeen": 1798510714258,
+      "name": "管理员A",
+      "isAdmin": true,
+      "lastSeen": 1798510717136,
       "kicked": false
     }
   }
