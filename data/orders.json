@@ -239,6 +239,22 @@
       "total": 22,
       "createdAt": "2026-12-29T01:03:24.875Z",
       "status": "done"
+    },
+    {
+      "id": "my82bjfxaot2k",
+      "customer": "小王",
+      "note": "",
+      "items": [
+        {
+          "id": "my81mswn5a4co",
+          "name": "溜肉段",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "total": 25,
+      "createdAt": "2026-12-29T02:03:56.589Z",
+      "status": "pending"
     }
   ]
 }
