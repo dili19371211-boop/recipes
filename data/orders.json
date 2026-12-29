@@ -107,6 +107,28 @@
       "total": 11,
       "createdAt": "2026-12-29T00:17:31.443Z",
       "status": "pending"
+    },
+    {
+      "id": "my7ykp8dufx6v",
+      "customer": "未填写",
+      "note": "",
+      "items": [
+        {
+          "id": "d1",
+          "name": "西兰花胡萝卜炒牛肉",
+          "price": 10,
+          "qty": 1
+        },
+        {
+          "id": "d2",
+          "name": "莴笋炒猪肉",
+          "price": 11,
+          "qty": 1
+        }
+      ],
+      "total": 21,
+      "createdAt": "2026-12-29T00:19:05.533Z",
+      "status": "pending"
     }
   ]
 }
