@@ -7,185 +7,343 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --primary:#e6602c;--primary-dark:#c94a1c;--primary-soft:#fff0e8;
-  --bg:#fbf8f3;--card:#fff;--text:#2b2622;--muted:#8c837a;
-  --border:#f0e8df;--success:#2e9e5b;--danger:#d64545;
-  --shadow:0 4px 16px rgba(70,45,20,.07);
+  --primary:#f26b3a;--primary-dark:#d95322;--primary-soft:#fff1e8;
+  --love:#ff3b5c;--love-soft:#ffe8ed;
+  --bg:#fbf7f1;--card:#ffffff;--text:#2c2520;--muted:#8e8276;
+  --border:#f1e8dd;--success:#2ea35f;--danger:#dc4c4c;
+  --shadow-sm:0 2px 8px rgba(80,50,20,.05);
+  --shadow-md:0 6px 20px rgba(80,50,20,.08);
+  --shadow-lg:0 14px 40px rgba(60,35,10,.16);
 }
 html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
-  background:radial-gradient(circle at top left,#fff6ee 0,var(--bg) 35%);
-  color:var(--text);padding-bottom:96px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(circle at 12% 0%,#fff2e6 0,transparent 32%),
+    radial-gradient(circle at 100% 10%,#fff0f3 0,transparent 28%),
+    var(--bg);
+  color:var(--text);padding-bottom:100px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
 }
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;border:none}
 input,textarea,select{font-family:inherit;font-size:14px}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
 .center{text-align:center;padding:28px}
 
+/* 顶栏 */
 header{
-  position:sticky;top:0;z-index:60;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(241,232,221,.9);
   padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-header h1{font-size:17px;margin:0;font-weight:800;white-space:nowrap;letter-spacing:.2px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-logo{
+  width:34px;height:34px;border-radius:12px;
+  background:linear-gradient(135deg,#ff9966,#f26b3a);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 4px 12px rgba(242,107,58,.28);flex-shrink:0;
+}
+.brand h1{font-size:16px;margin:0;font-weight:800;white-space:nowrap;letter-spacing:.2px}
 .header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-nav{display:flex;gap:4px;background:#f5efe7;padding:3px;border-radius:999px}
-nav button{border:none;background:transparent;padding:5px 12px;border-radius:999px;font-size:13px;color:#7b6f62;transition:all .18s}
-nav button.active{background:var(--primary);color:#fff;font-weight:700;box-shadow:0 3px 10px rgba(230,96,44,.25)}
+nav{
+  display:flex;gap:3px;background:#f5ede4;padding:3px;border-radius:999px;
+  border:1px solid rgba(235,222,208,.8);
+}
+nav button{
+  background:transparent;padding:5px 12px;border-radius:999px;
+  font-size:13px;color:#7b6e61;transition:all .2s;font-weight:600;
+}
+nav button.active{
+  background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;
+  box-shadow:0 3px 10px rgba(242,107,58,.28);
+}
 .user-pill{
   font-size:12px;background:#fff;color:#6b5a45;padding:5px 10px;border-radius:999px;
-  border:1px solid var(--border);max-width:120px;overflow:hidden;text-overflow:ellipsis;
-  white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.03);
+  border:1px solid var(--border);max-width:110px;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;box-shadow:var(--shadow-sm);font-weight:600;
 }
 
-main{padding:12px 14px;max-width:1040px;margin:0 auto}
+main{padding:10px 14px;max-width:1060px;margin:0 auto}
 
 /* 分类栏 */
 .category-bar{
-  display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;
-  scrollbar-width:none;position:sticky;top:54px;z-index:45;
-  background:linear-gradient(to bottom,var(--bg) 70%,rgba(251,248,243,0));
+  display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;
+  scrollbar-width:none;position:sticky;top:55px;z-index:60;
+  background:linear-gradient(to bottom,rgba(251,247,241,.95) 65%,rgba(251,247,241,0));
 }
 .category-bar::-webkit-scrollbar{display:none}
 .cat-pill{
-  flex:0 0 auto;border:1px solid var(--border);background:#fff;color:#6f6357;
-  border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;
-  box-shadow:0 2px 6px rgba(0,0,0,.03);transition:all .18s;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--border);background:#fff;color:#6e6154;
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;
+  box-shadow:var(--shadow-sm);transition:all .2s;
+}
+.cat-pill .cat-count{
+  font-size:11px;font-weight:700;background:#f5ede4;color:#8a7967;
+  padding:1px 6px;border-radius:999px;
 }
 .cat-pill.active{
-  background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-color:transparent;
-  box-shadow:0 5px 14px rgba(230,96,44,.28);
+  background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(242,107,58,.3);transform:translateY(-1px);
+}
+.cat-pill.active .cat-count{background:rgba(255,255,255,.25);color:#fff}
+.cat-pill.cat-love.active{
+  background:linear-gradient(135deg,#ff5c7a,#ff3b5c);
+  box-shadow:0 6px 16px rgba(255,59,92,.3);
 }
 
+/* 菜品网格 */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+@media(min-width:720px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}}
 
 .dish-card{
-  background:var(--card);border-radius:18px;overflow:hidden;
-  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8);
-  display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s;cursor:pointer;
+  background:var(--card);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow-md);border:1px solid rgba(255,255,255,.85);
+  display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;
+  cursor:pointer;position:relative;
 }
-.dish-card:active{transform:scale(.985)}
-.dish-img{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#ffe8d9,#fdd5bd);display:flex;align-items:center;justify-content:center;font-size:42px;overflow:hidden;position:relative}
-.dish-img img{width:100%;height:100%;object-fit:cover;display:block}
-.fav-badge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);color:#d64545;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.dish-body{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:5px}
-.dish-name{font-size:15px;font-weight:700;line-height:1.3}
-.dish-ingredients{font-size:12px;color:var(--muted);flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dish-card:active{transform:scale(.982)}
+.dish-img{
+  width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#ffeadc,#ffd7c1);
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+}
+.dish-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.dish-card:hover .dish-img img{transform:scale(1.03)}
+.dish-img::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:linear-gradient(to top,rgba(30,15,5,.28),transparent);pointer-events:none;
+}
+.fav-badge{
+  position:absolute;left:8px;top:8px;z-index:2;
+  background:rgba(255,255,255,.92);color:var(--love);font-size:11px;font-weight:800;
+  padding:3px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08);
+  backdrop-filter:blur(6px);
+}
+.fav-btn{
+  position:absolute;right:8px;top:8px;z-index:3;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .18s,background .18s;
+}
+.fav-btn:active{transform:scale(.86)}
+.fav-btn svg{width:19px;height:19px;fill:none;stroke:#8e8276;stroke-width:2;transition:all .18s}
+.fav-btn.active{background:#fff5f7}
+.fav-btn.active svg{fill:var(--love);stroke:var(--love);animation:heartPop .28s ease}
+@keyframes heartPop{
+  0%{transform:scale(.7)}
+  60%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+
+.dish-body{padding:11px 12px 13px;flex:1;display:flex;flex-direction:column;gap:5px}
+.dish-name{font-size:15px;font-weight:800;line-height:1.3;color:#2b241f}
+.dish-ingredients{
+  font-size:12px;color:var(--muted);flex:1;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
 .dish-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;gap:6px}
 .dish-price{color:var(--primary);font-weight:800;font-size:14px}
-.add-btn{border:none;background:var(--primary);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;transition:background .15s;white-space:nowrap}
-.add-btn:active{background:var(--primary-dark)}
-.add-btn.added{background:#2e9e5b}
+.add-btn{
+  border:none;background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;
+  border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;
+  transition:transform .12s,opacity .15s;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(242,107,58,.22);
+}
+.add-btn:active{transform:scale(.95)}
+.add-btn.added{background:linear-gradient(135deg,#3dbb72,#2ea35f);box-shadow:0 4px 10px rgba(46,163,95,.22)}
 
+/* 底部购物车条 */
 #cart-bar{
-  position:fixed;bottom:12px;left:12px;right:12px;max-width:1000px;margin:0 auto;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
-  border-radius:20px;box-shadow:0 10px 32px rgba(60,35,10,.18);
-  padding:10px 14px 10px 18px;display:flex;align-items:center;justify-content:space-between;
-  z-index:70;border:1px solid rgba(255,255,255,.8);animation:slideUp .2s ease;
+  position:fixed;bottom:14px;left:14px;right:14px;max-width:1000px;margin:0 auto;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+  border-radius:22px;box-shadow:var(--shadow-lg);
+  padding:10px 12px 10px 18px;display:flex;align-items:center;justify-content:space-between;
+  z-index:90;border:1px solid rgba(255,255,255,.85);animation:slideUp .22s ease;
 }
 @keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 #cart-bar .info{display:flex;flex-direction:column}
 #cart-count{font-size:12px;color:var(--muted)}
 #cart-total{font-size:17px;font-weight:800;color:var(--primary)}
-#open-cart-btn{border:none;background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;box-shadow:0 5px 14px rgba(230,96,44,.28)}
+#open-cart-btn{
+  border:none;background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;
+  border-radius:999px;padding:10px 20px;font-size:14px;font-weight:800;
+  box-shadow:0 6px 16px rgba(242,107,58,.3);
+}
 
+/* 弹窗 */
 #cart-drawer,#dish-modal,#dish-detail-modal,#name-modal{
-  position:fixed;inset:0;background:rgba(30,20,10,.48);z-index:120;
-  display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s;padding:0;
+  position:fixed;inset:0;background:rgba(30,20,10,.48);z-index:150;
+  display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .16s;padding:0;
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #cart-drawer .panel,#dish-modal .panel,#dish-detail-modal .panel,#name-modal .panel{
-  background:#fff;width:100%;max-width:540px;border-radius:22px 22px 0 0;
-  padding:20px;max-height:88vh;overflow-y:auto;animation:slideUp .22s ease;
-  box-shadow:0 -10px 40px rgba(0,0,0,.14);
+  background:#fff;width:100%;max-width:540px;border-radius:24px 24px 0 0;
+  padding:8px 20px 24px;max-height:90vh;overflow-y:auto;animation:slideUp .24s ease;
+  box-shadow:0 -12px 44px rgba(0,0,0,.16);position:relative;
+}
+.panel::before{
+  content:'';display:block;width:40px;height:4px;border-radius:999px;
+  background:#e7ddd1;margin:4px auto 12px;
 }
 .drawer-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
-.drawer-header h2{margin:0;font-size:17px}
+.drawer-header h2{margin:0;font-size:17px;font-weight:800}
 .list{display:flex;flex-direction:column;gap:8px}
 .cart-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
 .cart-item:last-child{border-bottom:none}
-.cart-item-name{font-size:14px;font-weight:600}
+.cart-item-name{font-size:14px;font-weight:700}
 .cart-item-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .qty-control{display:flex;align-items:center;gap:10px}
-.qty-control button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center}
-.qty-control span{min-width:20px;text-align:center;font-weight:700}
+.qty-control button{
+  width:29px;height:29px;border-radius:50%;border:1px solid var(--border);
+  background:#fff;font-size:16px;color:var(--text);display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm);
+}
+.qty-control span{min-width:20px;text-align:center;font-weight:800}
 
 .order-form{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.order-form input,.order-form textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none;transition:border .15s;background:#fff}
-.order-form input:focus,.order-form textarea:focus{border-color:var(--primary)}
-.customer-bar{display:flex;align-items:center;justify-content:space-between;background:#faf5ee;border-radius:12px;padding:9px 12px;font-size:13px}
+.order-form input,.order-form textarea{
+  width:100%;border:1px solid var(--border);border-radius:14px;padding:11px 13px;
+  outline:none;transition:border .15s;background:#fcfaf7;
+}
+.order-form input:focus,.order-form textarea:focus{border-color:var(--primary);background:#fff}
+.customer-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#faf5ee;border-radius:14px;padding:9px 12px;font-size:13px;
+  border:1px solid #f2e8dc;
+}
 
-.btn-primary{border:none;background:linear-gradient(135deg,#ff7a45,#e6602c);color:#fff;border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;transition:opacity .15s,transform .1s;box-shadow:0 4px 12px rgba(230,96,44,.22)}
+.btn-primary{
+  border:none;background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;
+  border-radius:13px;padding:10px 18px;font-size:14px;font-weight:800;
+  transition:transform .1s,opacity .15s;box-shadow:0 5px 14px rgba(242,107,58,.24);
+}
 .btn-primary:active{transform:scale(.98);opacity:.9}
 .btn-primary:disabled{opacity:.55;cursor:not-allowed}
 .btn-block{width:100%;padding:12px;font-size:15px}
-.btn-ghost{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px}
+.btn-ghost{
+  border:1px solid var(--border);background:#fff;color:var(--text);
+  border-radius:11px;padding:8px 14px;font-size:13px;font-weight:600;
+}
 .btn-ghost.danger{color:var(--danger);border-color:#f3d6d6}
 .btn-ghost:active{background:#f8f5f0}
 
-.card{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
-.card h2{margin:0 0 8px;font-size:17px}
-.card input{width:100%;border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin:10px 0;outline:none}
-.card input:focus{border-color:var(--primary)}
+.card{
+  background:#fff;border-radius:20px;padding:22px;
+  box-shadow:var(--shadow-md);border:1px solid var(--border);
+}
+.card h2{margin:0 0 8px;font-size:17px;font-weight:800}
+.card input{
+  width:100%;border:1px solid var(--border);border-radius:13px;
+  padding:11px 13px;margin:10px 0;outline:none;background:#fcfaf7;
+}
+.card input:focus{border-color:var(--primary);background:#fff}
 .card .btn-primary{width:100%}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
 
+/* 管理后台 */
 .admin-tabs{display:flex;gap:8px;margin-bottom:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.admin-tabs .tabs-left{display:flex;gap:8px;flex-wrap:wrap}
-.admin-tabs button{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600}
-.admin-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(230,96,44,.22)}
+.admin-tabs .tabs-left{display:flex;gap:6px;flex-wrap:wrap}
+.admin-tabs button{
+  border:1px solid var(--border);background:#fff;color:var(--text);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;
+}
+.admin-tabs button.active{
+  background:linear-gradient(135deg,#ff8652,#f26b3a);color:#fff;border-color:transparent;
+  box-shadow:0 4px 12px rgba(242,107,58,.24);
+}
 .toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
 
-.admin-dish,.online-item{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid var(--border);gap:8px}
-.admin-dish-name{font-size:14px;font-weight:700}
+.admin-dish,.online-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-radius:16px;padding:12px 14px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--border);gap:8px;
+}
+.admin-dish-name{font-size:14px;font-weight:800}
 .admin-dish-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .admin-dish-actions{display:flex;gap:6px;flex-shrink:0}
 
-.order-card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid var(--border);border-left:4px solid var(--primary)}
+.order-card{
+  background:#fff;border-radius:16px;padding:14px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--border);
+  border-left:4px solid var(--primary);
+}
 .order-card.done{border-left-color:var(--success);opacity:.78}
 .order-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .order-time{font-size:12px;color:var(--muted)}
 .order-note{font-size:13px;color:var(--muted);margin:6px 0}
 .order-items{margin:8px 0;padding-left:18px;font-size:14px}
 .order-items li{margin:2px 0}
-.order-total{font-size:14px;font-weight:700;color:var(--primary);margin-top:4px}
+.order-total{font-size:14px;font-weight:800;color:var(--primary);margin-top:4px}
 .order-actions{margin-top:10px;display:flex;justify-content:flex-end}
 
 .online-item.kicked{opacity:.55;background:#faf7f4}
-.online-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.admin-tag{font-size:10px;background:#eef4ff;color:#3b6fd8;padding:2px 7px;border-radius:999px;font-weight:700}
-.me-tag{font-size:10px;background:#e9f7ee;color:#2e9e5b;padding:2px 7px;border-radius:999px;font-weight:700}
+.online-name{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dot-online{
+  width:8px;height:8px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 0 4px rgba(46,163,95,.16);display:inline-block;
+}
+.admin-tag{font-size:10px;background:#eef4ff;color:#3b6fd8;padding:2px 7px;border-radius:999px;font-weight:800}
+.me-tag{font-size:10px;background:#e9f7ee;color:#2e9e5b;padding:2px 7px;border-radius:999px;font-weight:800}
 .online-actions{display:flex;gap:6px;flex-shrink:0}
 
+/* 表单与图片上传 */
 .form{display:flex;flex-direction:column;gap:10px}
-.form label{font-size:13px;color:var(--muted);margin-top:4px}
-.form input,.form textarea,.form select{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none;background:#fff}
-.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--primary)}
+.form label{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.form input,.form textarea,.form select{
+  width:100%;border:1px solid var(--border);border-radius:13px;
+  padding:10px 12px;outline:none;background:#fcfaf7;
+}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--primary);background:#fff}
 .check-row{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:2px}
 .check-row input{width:auto;margin:0}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 
-.image-preview{width:100%;aspect-ratio:4/3;border-radius:14px;background:#f7f2ea;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:38px;color:#c9b8a4;border:1px dashed #e5d8c8}
+.image-preview{
+  width:100%;aspect-ratio:4/3;border-radius:16px;background:#f8f3eb;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-size:38px;color:#c9b8a4;border:1px dashed #e5d8c8;
+}
 .image-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .upload-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.file-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;background:#fff;cursor:pointer}
+.file-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);border-radius:11px;padding:8px 12px;
+  font-size:13px;background:#fff;cursor:pointer;font-weight:600;
+}
 .file-btn input{display:none}
 
-.detail-img{width:100%;aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,#ffe8d9,#fdd5bd);display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden;margin-bottom:12px}
+/* 菜品详情 */
+.detail-img{
+  width:100%;aspect-ratio:4/3;border-radius:18px;
+  background:linear-gradient(135deg,#ffeadc,#ffd7c1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:56px;overflow:hidden;margin-bottom:12px;
+}
 .detail-img img{width:100%;height:100%;object-fit:cover;display:block}
-.detail-title{font-size:20px;font-weight:800;margin:0 0 4px}
+.detail-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.detail-title{font-size:20px;font-weight:800;margin:0}
+.detail-fav-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--border);background:#fff;border-radius:999px;
+  padding:6px 12px;font-size:13px;font-weight:700;color:#7b6f62;flex-shrink:0;
+}
+.detail-fav-btn.active{background:var(--love-soft);border-color:#ffd0da;color:var(--love)}
 .detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.tag{font-size:12px;background:#f5efe7;color:#6b5a45;border-radius:999px;padding:3px 10px}
+.tag{font-size:12px;background:#f5efe7;color:#6b5a45;border-radius:999px;padding:3px 10px;font-weight:600}
 .detail-section-title{font-size:14px;font-weight:800;margin:14px 0 6px}
 .steps-list{margin:0;padding-left:20px;font-size:14px;line-height:1.85}
 .steps-list li{margin-bottom:4px}
 
-#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(30,25,20,.88);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:999;max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:rgba(30,25,20,.9);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:999;
+  max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.success{background:var(--success)}
 #toast.error{background:var(--danger)}
@@ -194,7 +352,10 @@ main{padding:12px 14px;max-width:1040px;margin:0 auto}
 <body>
 
 <header>
-  <h1>🍽️ 家庭菜谱</h1>
+  <div class="brand">
+    <div class="brand-logo">🍽️</div>
+    <h1>家庭菜谱</h1>
+  </div>
   <div class="header-right">
     <button id="user-pill" class="user-pill" title="点击修改名字">👤 未填写</button>
     <nav>
@@ -208,7 +369,7 @@ main{padding:12px 14px;max-width:1040px;margin:0 auto}
   <section id="view-menu">
     <div id="category-bar" class="category-bar"></div>
     <div id="menu-grid" class="grid"></div>
-    <div id="menu-empty" class="empty center muted hidden">该分类下还没有菜谱，去「管理」里加一道吧</div>
+    <div id="menu-empty" class="empty center muted hidden">还没有菜谱，去「管理」里加一道吧</div>
   </section>
 
   <section id="view-admin" class="hidden">
@@ -313,7 +474,7 @@ main{padding:12px 14px;max-width:1040px;margin:0 auto}
         <option value="其他">其他</option>
       </select>
       <label class="check-row">
-        <input type="checkbox" id="dish-favorite"> 标记为「最爱」（会出现在最爱分类）
+        <input type="checkbox" id="dish-favorite"> 默认加入大家的「最爱」（点菜页也可直接点爱心）
       </label>
 
       <label>价格（可留空）</label>
@@ -363,11 +524,14 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function toast(msg,type='info'){const el=$('#toast');el.textContent=msg;el.className='show '+type;clearTimeout(el._t);el._t=setTimeout(()=>el.className='',2600)}
+function toast(msg,type='info'){
+  const el=$('#toast');el.textContent=msg;el.className='show '+type;
+  clearTimeout(el._t);el._t=setTimeout(()=>el.className='',2400);
+}
 function b64Encode(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
 function b64Decode(b64){const bin=atob(b64.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','凉菜':'🥗','最爱':'⭐','汤':'🍲','主食':'🍚','其他':'🍽️'};return map[d?.category]||'🍽️'}
+function dishEmoji(d){const map={'荤菜':'🍖','素菜':'🥬','凉菜':'🥗','最爱':'❤️','汤':'🍲','主食':'🍚','其他':'🍽️'};return map[d?.category]||'🍽️'}
 
 function getSessionId(){
   let id=sessionStorage.getItem('recipe_session_id');
@@ -460,12 +624,19 @@ function compressImage(file, maxWidth=800, quality=0.78){
   });
 }
 
-const CATEGORIES=['全部','荤菜','素菜','凉菜','最爱'];
+const CATEGORIES=[
+  {key:'全部',icon:'✨'},
+  {key:'荤菜',icon:'🍖'},
+  {key:'素菜',icon:'🥬'},
+  {key:'凉菜',icon:'🥗'},
+  {key:'最爱',icon:'❤️'}
+];
 
 const state={
   dishes:[],
   orders:[],
   cart:JSON.parse(localStorage.getItem('cart')||'{}'),
+  favorites:[],
   dishesSha:null,
   ordersSha:null,
   isAdmin:false,
@@ -487,6 +658,50 @@ function defaultDishes(){
     {id:uid(),name:'香菇金针菇莴笋炒猪肉',category:'荤菜',price:0,image:'',ingredients:['猪肉','香菇','金针菇','莴笋'],steps:['猪肉切片腌制','香菇金针菇莴笋切片','先炒肉盛出','炒配菜后回锅'],available:true,favorite:false},
     {id:uid(),name:'蒜蓉油麦菜',category:'素菜',price:0,image:'',ingredients:['油麦菜','大蒜'],steps:['油麦菜洗净切段','蒜切末分两份','热油炒香一半蒜末','大火快炒油麦菜','出锅前撒另一半蒜末'],available:true,favorite:false}
   ];
+}
+
+/* ---------- 最爱收藏（按用户本地保存） ---------- */
+function favStorageKey(){
+  return 'recipe_favs_' + (state.customerName||'guest');
+}
+function hasSavedFavorites(){
+  return localStorage.getItem(favStorageKey())!==null;
+}
+function loadFavorites(){
+  const key=favStorageKey();
+  const raw=localStorage.getItem(key);
+  if(raw!==null){
+    try{
+      const arr=JSON.parse(raw);
+      state.favorites=Array.isArray(arr)?arr:[];
+    }catch(e){state.favorites=[]}
+  }else{
+    // 首次没有记录时，用管理员标记的默认最爱初始化
+    state.favorites=state.dishes.filter(d=>d.favorite||d.category==='最爱').map(d=>d.id);
+  }
+}
+function saveFavorites(){
+  localStorage.setItem(favStorageKey(),JSON.stringify(state.favorites));
+}
+function isFavorite(id){
+  return state.favorites.includes(id);
+}
+function toggleFavorite(id){
+  if(state.kickedOut){toast('你已被移出在线','error');return}
+  const dish=state.dishes.find(d=>d.id===id);
+  const idx=state.favorites.indexOf(id);
+  if(idx>=0){
+    state.favorites.splice(idx,1);
+    saveFavorites();
+    toast('已取消最爱','info');
+  }else{
+    state.favorites.push(id);
+    saveFavorites();
+    toast(`已加入最爱：${dish?.name||''}`,'success');
+  }
+  renderCategoryBar();
+  renderMenu();
+  if(state.viewingDishId===id)openDishDetail(id,true);
 }
 
 /* ---------- 在线状态 ---------- */
@@ -518,7 +733,7 @@ function countActiveNonAdmin(sessions,excludeId){
 let presenceBusy=false;
 
 async function syncPresence(action='heartbeat',payload={}){
-  if(presenceBusy && action==='heartbeat')return{busy:true};
+  if(presenceBusy&&action==='heartbeat')return{busy:true};
   presenceBusy=true;
   try{
     for(let attempt=0;attempt<2;attempt++){
@@ -620,10 +835,16 @@ async function confirmName(){
       return;
     }
     if(res.kicked)return;
+    const oldName=state.customerName;
     state.customerName=name;
     state.kickedOut=false;
     localStorage.setItem('customerName',name);
     updateUserPill();
+    if(oldName!==name){
+      loadFavorites();
+      renderCategoryBar();
+      renderMenu();
+    }
     $('#name-modal').classList.add('hidden');
     toast('你好，'+name,'success');
     startHeartbeat();
@@ -639,7 +860,6 @@ async function init(){
     return;
   }
   bindEvents();
-  renderCategoryBar();
   updateUserPill();
   startHeartbeat();
   if(!state.customerName){
@@ -648,9 +868,13 @@ async function init(){
     syncPresence('heartbeat');
   }
   state.dishes=defaultDishes();
+  loadFavorites();
+  renderCategoryBar();
   renderMenu();
   updateCartBar();
   await loadDishes();
+  if(!hasSavedFavorites())loadFavorites();
+  renderCategoryBar();
   renderMenu();
 }
 
@@ -678,16 +902,35 @@ function dishImageHtml(d){
   return `<span>${dishEmoji(d)}</span>`;
 }
 
+function favoriteIconSvg(){
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.716-4.35-9.428-7.062C.86 12.226.86 8.774 2.572 7.062c1.712-1.712 4.488-1.712 6.2 0L12 10.29l3.228-3.228c1.712-1.712 4.488-1.712 6.2 0 1.712 1.712 1.712 5.164 0 6.876C18.716 16.65 12 21 12 21z"/></svg>`;
+}
+
 function filteredDishes(){
   const list=state.dishes.filter(d=>d.available!==false);
   if(state.activeCategory==='全部')return list;
-  if(state.activeCategory==='最爱')return list.filter(d=>d.favorite||d.category==='最爱');
+  if(state.activeCategory==='最爱')return list.filter(d=>isFavorite(d.id));
   return list.filter(d=>d.category===state.activeCategory);
+}
+
+function categoryCount(key){
+  const list=state.dishes.filter(d=>d.available!==false);
+  if(key==='全部')return list.length;
+  if(key==='最爱')return list.filter(d=>isFavorite(d.id)).length;
+  return list.filter(d=>d.category===key).length;
 }
 
 function renderCategoryBar(){
   const bar=$('#category-bar');
-  bar.innerHTML=CATEGORIES.map(c=>`<button class="cat-pill ${state.activeCategory===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  bar.innerHTML=CATEGORIES.map(c=>{
+    const active=state.activeCategory===c.key;
+    const count=categoryCount(c.key);
+    const loveClass=c.key==='最爱'?'cat-love':'';
+    return `<button class="cat-pill ${active?'active':''} ${loveClass}" data-cat="${c.key}">
+      <span>${c.icon}</span><span>${c.key}</span>
+      <span class="cat-count">${count}</span>
+    </button>`;
+  }).join('');
 }
 
 function renderMenu(){
@@ -695,7 +938,13 @@ function renderMenu(){
   const list=filteredDishes();
   if(!list.length){
     grid.innerHTML='';
-    empty.textContent=state.activeCategory==='全部'?'还没有菜谱，去「管理」里加一道吧':`「${state.activeCategory}」分类下还没有菜谱`;
+    if(state.activeCategory==='最爱'){
+      empty.textContent='还没有收藏的菜，点菜品右上角的 ❤️ 即可加入最爱';
+    }else if(state.activeCategory==='全部'){
+      empty.textContent='还没有菜谱，去「管理」里加一道吧';
+    }else{
+      empty.textContent=`「${state.activeCategory}」分类下还没有菜谱`;
+    }
     empty.classList.remove('hidden');
     return;
   }
@@ -703,11 +952,14 @@ function renderMenu(){
   grid.innerHTML=list.map(d=>{
     const qty=state.cart[d.id]||0;
     const price=d.price>0?`¥${d.price}`:'';
-    const isFav=d.favorite||d.category==='最爱';
+    const fav=isFavorite(d.id);
     return `<div class="dish-card" data-open-dish="${d.id}">
       <div class="dish-img">
         ${dishImageHtml(d)}
-        ${isFav?'<span class="fav-badge">⭐ 最爱</span>':''}
+        ${fav?'<span class="fav-badge">❤️ 最爱</span>':''}
+        <button class="fav-btn ${fav?'active':''}" data-fav="${d.id}" title="${fav?'取消最爱':'加入最爱'}" aria-label="收藏">
+          ${favoriteIconSvg()}
+        </button>
       </div>
       <div class="dish-body">
         <div class="dish-name">${escapeHtml(d.name)}</div>
@@ -721,15 +973,23 @@ function renderMenu(){
   }).join('');
 }
 
-function openDishDetail(id){
+function openDishDetail(id, keepScroll=false){
   const dish=state.dishes.find(d=>d.id===id);
   if(!dish)return;
+  const panel=$('#dish-detail-modal .panel');
+  const oldScroll=keepScroll&&panel?panel.scrollTop:0;
   state.viewingDishId=id;
   const steps=dish.steps||[],ingredients=dish.ingredients||[];
+  const fav=isFavorite(dish.id);
   $('#dish-detail-content').innerHTML=`
     <div class="detail-img">${dishImageHtml(dish)}</div>
-    <h3 class="detail-title">${escapeHtml(dish.name)}</h3>
-    <div class="muted">${escapeHtml(dish.category||'未分类')}${dish.price>0?' · ¥'+dish.price:''}${(dish.favorite||dish.category==='最爱')?' · ⭐ 最爱':''}</div>
+    <div class="detail-title-row">
+      <h3 class="detail-title">${escapeHtml(dish.name)}</h3>
+      <button class="detail-fav-btn ${fav?'active':''}" data-detail-fav="${dish.id}">
+        ${fav?'❤️ 已最爱':'♡ 加入最爱'}
+      </button>
+    </div>
+    <div class="muted">${escapeHtml(dish.category||'未分类')}${dish.price>0?' · ¥'+dish.price:''}</div>
     ${ingredients.length?`<div class="detail-section-title">食材</div><div class="detail-tags">${ingredients.map(x=>`<span class="tag">${escapeHtml(x)}</span>`).join('')}</div>`:''}
     <div class="detail-section-title">做法步骤</div>
     ${steps.length?`<ol class="steps-list">${steps.map(s=>`<li>${escapeHtml(s)}</li>`).join('')}</ol>`:'<p class="muted">还没有填写做法步骤</p>'}
@@ -739,6 +999,7 @@ function openDishDetail(id){
     </div>
   `;
   $('#dish-detail-modal').classList.remove('hidden');
+  if(keepScroll&&panel)panel.scrollTop=oldScroll;
 }
 
 function closeDishDetail(){
@@ -895,7 +1156,7 @@ function renderAdminDishes(){
   if(!state.dishes.length){list.innerHTML='<p class="muted center">还没有菜谱</p>';return}
   list.innerHTML=state.dishes.map(d=>`<div class="admin-dish">
     <div>
-      <div class="admin-dish-name">${escapeHtml(d.name)} ${(d.favorite||d.category==='最爱')?'⭐':''}</div>
+      <div class="admin-dish-name">${escapeHtml(d.name)} ${(d.favorite||d.category==='最爱')?'❤️':''}</div>
       <div class="admin-dish-meta">${escapeHtml(d.category||'未分类')} · ${escapeHtml((d.ingredients||[]).join(', '))}</div>
     </div>
     <div class="admin-dish-actions">
@@ -974,6 +1235,7 @@ async function saveDish(){
     await saveDishes(`${state.adminName||'管理员'} ${state.editingDishId?'编辑菜谱':'新增菜谱'}：${name}`);
     closeDishModal();
     renderAdminDishes();
+    renderCategoryBar();
     renderMenu();
     toast('已保存','success');
   }catch(e){
@@ -987,9 +1249,11 @@ async function saveDish(){
 async function deleteDish(id){
   if(!confirm('确定删除这道菜吗？'))return;
   state.dishes=state.dishes.filter(d=>d.id!==id);
+  state.favorites=state.favorites.filter(x=>x!==id);
+  saveFavorites();
   try{
     await saveDishes(`${state.adminName||'管理员'} 删除菜谱`);
-    renderAdminDishes();renderMenu();toast('已删除','success');
+    renderAdminDishes();renderCategoryBar();renderMenu();toast('已删除','success');
   }catch(e){toast('删除失败：'+e.message,'error')}
 }
 
@@ -1052,7 +1316,9 @@ async function loadOnlineUsers(){
       const ago=Math.max(0,Math.round((Date.now()-(s.lastSeen||0))/1000));
       return `<div class="online-item ${s.kicked?'kicked':''}">
         <div>
-          <div class="online-name">${escapeHtml(s.name||'未命名')}
+          <div class="online-name">
+            ${!s.kicked?'<span class="dot-online"></span>':''}
+            ${escapeHtml(s.name||'未命名')}
             ${isMe?'<span class="me-tag">我</span>':''}
             ${s.isAdmin?'<span class="admin-tag">管理员</span>':''}
           </div>
@@ -1100,6 +1366,8 @@ function bindEvents(){
   $('#name-input').addEventListener('keydown',e=>{if(e.key==='Enter')confirmName()});
 
   $('#menu-grid').addEventListener('click',e=>{
+    const favId=e.target.closest('[data-fav]')?.dataset.fav;
+    if(favId){e.stopPropagation();toggleFavorite(favId);return}
     const addId=e.target.closest('[data-add]')?.dataset.add;
     if(addId){e.stopPropagation();addToCart(addId);return}
     const openId=e.target.closest('[data-open-dish]')?.dataset.openDish;
@@ -1121,6 +1389,8 @@ function bindEvents(){
   $('#close-detail-btn').addEventListener('click',closeDishDetail);
   $('#dish-detail-modal').addEventListener('click',e=>{
     if(e.target.id==='dish-detail-modal'||e.target.id==='detail-close-bottom'){closeDishDetail();return}
+    const detailFav=e.target.closest('[data-detail-fav]')?.dataset.detailFav;
+    if(detailFav){toggleFavorite(detailFav);return}
     if(e.target.id==='detail-add-cart'){
       if(state.viewingDishId){addToCart(state.viewingDishId);toast('已加入购物车','success');closeDishDetail();}
     }
@@ -1132,7 +1402,7 @@ function bindEvents(){
   $$('.admin-tabs .tabs-left button').forEach(btn=>btn.addEventListener('click',()=>switchAdminTab(btn.dataset.tab)));
 
   $('#add-dish-btn').addEventListener('click',()=>openDishModal());
-  $('#refresh-btn').addEventListener('click',async()=>{await loadDishes();renderAdminDishes();toast('已刷新')});
+  $('#refresh-btn').addEventListener('click',async()=>{await loadDishes();renderAdminDishes();renderCategoryBar();renderMenu();toast('已刷新')});
   $('#dish-list').addEventListener('click',e=>{
     const editId=e.target.closest('[data-edit]')?.dataset.edit;
     const delId=e.target.closest('[data-del]')?.dataset.del;
