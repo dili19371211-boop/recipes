@@ -211,6 +211,34 @@
       "total": 10,
       "createdAt": "2026-12-29T01:01:10.790Z",
       "status": "done"
+    },
+    {
+      "id": "my805p6zd5h3n",
+      "customer": "未填写",
+      "note": "莴笋炒肉换成莴笋炒胡萝卜",
+      "items": [
+        {
+          "id": "d2",
+          "name": "莴笋炒猪肉",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "my7ynlpnmit8c",
+          "name": "香辣肉丝",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "d3",
+          "name": "蒜蓉油麦菜",
+          "price": 0,
+          "qty": 1
+        }
+      ],
+      "total": 22,
+      "createdAt": "2026-12-29T01:03:24.875Z",
+      "status": "pending"
     }
   ]
 }
