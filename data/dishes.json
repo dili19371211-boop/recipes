@@ -79,11 +79,12 @@
       "name": "溜肉段",
       "category": "荤菜",
       "price": 25,
-      "image": "",
+      "image": "https://dili19371211-boop.github.io/recipes/images/my81mswn5a4co_1798509547072.jpg",
       "ingredients": [
         "里脊肉",
         "青椒",
         "洋葱",
+        "胡萝卜",
         "蒜末",
         "葱花",
         "土豆/玉米淀粉"
