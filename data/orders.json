@@ -85,6 +85,28 @@
       "total": 21,
       "createdAt": "2026-12-28T08:37:36.006Z",
       "status": "pending"
+    },
+    {
+      "id": "my7yiomr28rii",
+      "customer": "未填写",
+      "note": "",
+      "items": [
+        {
+          "id": "d2",
+          "name": "莴笋炒猪肉",
+          "price": 11,
+          "qty": 1
+        },
+        {
+          "id": "d3",
+          "name": "蒜蓉油麦菜",
+          "price": 0,
+          "qty": 1
+        }
+      ],
+      "total": 11,
+      "createdAt": "2026-12-29T00:17:31.443Z",
+      "status": "pending"
     }
   ]
 }
