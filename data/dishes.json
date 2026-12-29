@@ -55,6 +55,22 @@
         "出锅前撒另一半蒜末"
       ],
       "available": true
+    },
+    {
+      "id": "my7ynlpnmit8c",
+      "name": "香辣肉丝",
+      "category": "荤菜",
+      "price": 11,
+      "image": "",
+      "ingredients": [
+        "猪肉",
+        "香菜、辣椒"
+      ],
+      "steps": [
+        "葱姜蒜爆香",
+        "猪肉切丝、香菜切段、辣椒切丝"
+      ],
+      "available": true
     }
   ]
 }
