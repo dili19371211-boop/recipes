@@ -1,9 +1,9 @@
 {
   "sessions": {
     "s_my832y4hp08xl": {
-      "name": "小王",
-      "isAdmin": false,
-      "lastSeen": 1798511160715,
+      "name": "管理员A",
+      "isAdmin": true,
+      "lastSeen": 1798511172143,
       "kicked": false
     }
   }
