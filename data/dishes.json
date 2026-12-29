@@ -73,6 +73,18 @@
         "猪肉切丝、香菜切段、辣椒切丝"
       ],
       "available": true
+    },
+    {
+      "id": "my81mswn5a4co",
+      "name": "溜肉段",
+      "category": "荤菜",
+      "price": 25,
+      "image": "",
+      "ingredients": [
+        "猪肉、淀粉、"
+      ],
+      "steps": [],
+      "available": true
     }
   ]
 }
