@@ -1,15 +1,9 @@
 {
   "sessions": {
-    "s_my9rrda4a31hd": {
-      "name": "小王",
-      "isAdmin": false,
-      "lastSeen": 1798613697060,
-      "kicked": false
-    },
     "s_my9s6elb2naw8": {
       "name": "小王",
       "isAdmin": false,
-      "lastSeen": 1798613752144,
+      "lastSeen": 1798613768311,
       "kicked": false
     }
   }
